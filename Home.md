@@ -1,6 +1,23 @@
-Welcome to the Bell-Boy wiki!
+# Welcome to the Bell-Boy wiki!
 
-Here you can find out how to [assemble](https://github.com/BBUK/Bell-Boy/wiki/Assembly) the Bell-Boy device and how to use it.
+Here you can find out how to [assemble](https://github.com/BBUK/Bell-Boy/wiki/Assembly) the Bell-Boy device, what to [do first](https://github.com/BBUK/Bell-Boy/wiki/First%20use%20and%20familiarisation) once you have assembled it and how to use it.
+
+# How does it all work?
+Like many pieces of technology, it is absolutely not necessary to understand completely how it works in order to use all of its functionality.  That said, some explanation will help ensure you get the best from your device.  First some terminology:
+
+* Bell-Boy device - this is the device you have constructed.  The samples ones I have created are in orange boxes.  In normal use it will be affixed to the top of the headstock (when the bell is down).  Most headstocks I have seen are flat (parallel with the ground) when the bell is down BUT I have seen some that have a curved top which will make mounting more difficult.  There are two possible alternative mounting positions: (a) the side of the headstock; and (b) on the wheel - if there is sufficient demand, I will write the code for these two alternative mounting positions such that they are automatically detected
+* IMU - this is the small board on the back of the Bell-Boy device's PCB it has electronic gyroscopes (each measuring rotational velocities in one of the three axes) and three accelerometers (measuring acceleration - again one for each of the three axes).  The IMU used in the first version of the Bell-Boy device uses two NXP (Freescale) chips.  This is the best of all the ones that I tried but I am dependent on a single source of supply so I may move to another IMU device (based on a MPU6050) which has multiple sources of supply (the PCB is already designed for this alternative device). 
+* Raspberry Pi - this is the computing device that is at the heart of the Bell-Boy.  It reads samples from the IMU, puts them through a mathematical process to obtain the angle of the bell, the rate at which it is rotating and accelerating and makes these available to a webserver also running on the Pi.  The server pushes data to the user's browser that does some further processing and then displays the result on the screen.
+
+The most important thing to appreciate first is that the Bell-Boy device does not measure rope pull strength.  All it can measure is the rate at which the bell is rotating and the acceleration that the bell is experiencing.  These measurements have to be adjusted to get a reading which is analogous to rope pull strength.  The main adjustment that is presently made is gravity's affect on the motion of the bell.  There are other effects such as that of the clapper (whilst joined with one face of the bell and when striking), vibration, stay bounces and, yes, even the weight of the rope.  Some of these are large effects and perfectly readable but they are dwarfed by the gravitational effect.  The main improvement I would like to make to the overall Bell-Boy system is to calibrate out not only gravity but also how the clapper affects the motion of the bell when joined with the inner face of the bell.
+
+To give you an idea of what we are dealing with, see this image:
+
+![Gravity and bells](https://github.com/BBUK/Bell-Boy/images/figure_2.png)
+
+This image shows a few strokes of the bell overlayed on each other.  The angle of the bell is on the X axis (handstroke and backstroke are both plotted but you can't see the difference here because they are on top of each other).  The Y axis is the rotational acceleration of the bell (which has had a small amount of smoothing applied).  The red plot is the raw reading showing all acceleration. You will see that it is mostly a sine wave which is what you would expect for gravitational pull on a rotating system.  The big spike at the extreme left of the plot is a stay bounce.  Ignoring the stay bounce for the time being, the blue plot shows the result after the effect of gravity has been removed.  It is mostly flat apart from two large and two small spikes (which are strike related) and the far left and right of the plot which shows an accelerative effect at start of handstroke (left and above the axis) and at start of backstroke (right and below the axis). These small humps are what is of interest here as they are primarily caused by the pull on the rope. 
+
+If you are interested in the technicalities behind this project, first of all may I applaud your inner geek and then refer you to the [technicals - to follow] page.  I will welcome any comments for improvement (best on the issues page of this project) and would especially welcome PRs which I will review as soon as I can.
 
 Have fun
 
