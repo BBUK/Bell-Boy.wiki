@@ -19,6 +19,12 @@ This image shows a few strokes of the bell overlayed on each other.  The angle o
 
 If you are interested in the technicalities behind this project, first of all may I applaud your inner geek and then may I refer you to the [technicals - to follow] page.  I will welcome any comments for improvement (best on the issues page of this project) and would especially welcome PRs which I will review as soon as I can.
 
+### Browser types
+The Bell-Boy device is not that sophisticated but it uses two technologies in its communications with your browser, websockets and Javascript.  You need not know what these are but the Bell-Boy device will not work with browsers that have not been updated since (about) 2012 or which do not support Javascript.  The Bell-Boy device is best operated via a browser running on a computer or a laptop.  It will work with many tablets but the browsers on tablets are sometimes designed to resize or zoom the page in a way that the software does not understand, so the display may not be as neat as that on a laptop.  The Bell-Boy device will also work on mobile phones but many of the browsers on phones have Javascript disabled and you will need to go into the settings on your phone to enable Javascript.
+
+### A little word on security.
+The Bell-Boy device is not designed to be secure, it is designed to be accessible and easy to use.  Anyone within range of its wifi network will be able to connect to it (it creates an open, unsecured wifi network).  If there is demand, I could pretty easily insert password protection both for the wifi network (and also for the windows file share (see later).  One one file needs to be changed. 
+
 Have fun
 
 BBUK
