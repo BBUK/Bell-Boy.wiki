@@ -13,8 +13,29 @@ If you are quick you will see some text at the bottom of the screen, the first s
 
 If you didn't see these messages, it is not important for using the device but feel free to refresh the page.  You will see these messages as the page reloads.  Be aware than every time the page refreshes in this way, the software on the Bell-Boy device is completely restarted and so it is a useful way of getting things back on track if the software appears to be stuck.  If you don't see these start-up messages, or see a message about the IMU not being connected, then you have a fault around the connection between the Raspberry Pi and the IMU device.  You are again into troubleshooting...
 
-### Browser types
-The Bell-Boy device is not that sophisticated but it uses two technologies in its communications with your browser, websockets and Javascript.  You need not know what these are but the Bell-Boy device will not work with browsers that have not been updated since (about) 2012 or which do not support Javascript.  The Bell-Boy device is best operated via a browser running on a computer or a laptop.  It will work with many tablets but the browsers on tablets are sometimes designed to resize or zoom the page in a way that the software does not understand, so the display may not be as neat as that on a laptop.  The Bell-Boy device will also work on mobile phones but many of the browsers on phones have Javascript disabled and you will need to go into the settings on your phone to enable Javascript.
+# Everything looks OK, what do I do next?
 
-### A little word on security.
-The Bell-Boy device is not designed to be secure, it is designed to be accessible and easy to use.  Anyone within range of its wifi network will be able to connect to it (it creates an open, unsecured wifi network).  If there is demand, I could pretty easily insert password protection both for the wifi network (and also for the windows file share (see later).  One one file needs to be changed. 
+Here is a guide to the home screen:
+
+![Main Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/MainScreenGuide.png)
+
+You will see that vertically, it is split into four areas:
+* At the top is the main display, split into five parts, handstroke check, handstroke pull, backstroke check and backstroke pull. There is also a small section in the middle showing (when a session is being recorded or played back) timing information and an animated bell.  More on all this later.
+* Below that is a time display area.  To be honest, this is pretty much useless.  It was intended to show the pull on the rope against time but it is really difficult to interpret. The main plot is much better!
+* Below the time display is a set of control buttons.  These are set up such that they are grey if they are not available (i.e. can't so anything) and coloured if they are available (i.e. will do something).  If you have a laptop or a computer, hovering the mouse over each of these buttons will cause a tooltip to pop up with a brief explanation of the function of each of the controls but you will not be able to see these if you are using a tablet.
+* At the bottom is a status bar displaying temporary messages
+
+Next, let's try loading a previously recorded file.  As part on the SD card you purchased as part of the pack or one your prepared yourself, a sample file should be available for you to experiment with.  Click the download icon (the one with a cloud with a down arrow).  You will be presented with a screen like this.
+
+![File Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/FileDownload.png)
+
+Click the down button in the selectbox and choose the "FirstSample" file.  Then click open.  You will see a lot of things happening.  The status line will start counting the downloading of the file to your computer and the coloured control buttons will go grey (indicating that you can't do anything until the file has completed downloading).  When the file has completed downloading a message about the number of samples downloaded and the number of strokes found will be shown and the screen should look like this:
+
+![File Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/FileLoaded.png)
+
+Press the play icon (the green control with a right pointing arrow on it).  This starts the playback of the loaded sample.  The first thing you will notice is white areas appearing in the main display area and an animated bell in the middle of the area.  These areas show the acceleration experienced by the bell and the position of the bell as it changes.  At this stage, however, the white areas are showing pretty much garbage because they are not only showing how hard the rope is being pulled but also the effect of gravity pulling the bell down.  The gravitational effects have to be removed first.  
+
+To remove gravitational effects, wait for the sample to stop playing or press the green stop control (it is a square where the play control was previously).  Press the settings control (the pink(ish) cog) and you should see this screen:
+
+![Settings Screen](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)
+ 
