@@ -13,11 +13,11 @@ The most important thing to appreciate first is that the Bell-Boy device does no
 
 To give you an idea of what we are dealing with, see this image:
 
-![Gravity and bells](https://github.com/BBUK/Bell-Boy/images/figure_2.png)
+![Gravity and bells](https://github.com/BBUK/Bell-Boy/blob/master/images/figure_2.png)
 
 This image shows a few strokes of the bell overlayed on each other.  The angle of the bell is on the X axis (handstroke and backstroke are both plotted but you can't see the difference here because they are on top of each other).  The Y axis is the rotational acceleration of the bell (which has had a small amount of smoothing applied).  The red plot is the raw reading showing all acceleration. You will see that it is mostly a sine wave which is what you would expect for gravitational pull on a rotating system.  The big spike at the extreme left of the plot is a stay bounce.  Ignoring the stay bounce for the time being, the blue plot shows the result after the effect of gravity has been removed.  It is mostly flat apart from two large and two small spikes (which are strike related) and the far left and right of the plot which shows an accelerative effect at start of handstroke (left and above the axis) and at start of backstroke (right and below the axis). These small humps are what is of interest here as they are primarily caused by the pull on the rope. 
 
-If you are interested in the technicalities behind this project, first of all may I applaud your inner geek and then refer you to the [technicals - to follow] page.  I will welcome any comments for improvement (best on the issues page of this project) and would especially welcome PRs which I will review as soon as I can.
+If you are interested in the technicalities behind this project, first of all may I applaud your inner geek and then may I refer you to the [technicals - to follow] page.  I will welcome any comments for improvement (best on the issues page of this project) and would especially welcome PRs which I will review as soon as I can.
 
 Have fun
 
