@@ -33,9 +33,24 @@ Click the down button in the selectbox and choose the "FirstSample" file.  Then 
 
 ![File Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/FileLoaded.png)
 
-Press the play icon (the green control with a right pointing arrow on it).  This starts the playback of the loaded sample.  The first thing you will notice is white areas appearing in the main display area and an animated bell in the middle of the area.  These areas show the acceleration experienced by the bell and the position of the bell as it changes.  At this stage, however, the white areas are showing pretty much garbage because they are not only showing how hard the rope is being pulled but also the effect of gravity pulling the bell down.  The gravitational effects have to be removed first.  
+You will see that more of the controls are now coloured and therefore available.  Press the play icon (the green control with a right pointing arrow on it).  This starts the playback of the loaded sample.  The first thing you will notice is white areas appearing in the main display area and an animated bell in the middle of the area.  These areas show the acceleration experienced by the bell and the position of the bell as it changes.  At this stage, however, the white areas are showing pretty much garbage because they are not only showing how hard the rope is being pulled but also the (many times greater) effect of gravity pulling the bell down.  The gravitational effects have to be removed first.  
 
-To remove gravitational effects, wait for the sample to stop playing or press the green stop control (it is a square where the play control was previously).  Press the settings control (the pink(ish) cog) and you should see this screen:
+To remove gravitational effects, wait for the sample to stop playing or press the green stop control (it is a square where the play control was previously).  Then press the settings control (the pink(ish) cog) and you should see this screen:
 
 ![Settings Screen](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)
  
+At the bottom of the box that has appeared you will see a calibration button.  Click it. The button should change so that it shows a number.  Whilst this number is not important for the day to day usage of the Bell-Boy device (see the technicals page - to follow) for more detail of what it represents, it is important to understand how to use the calibration.
+
+Press play again, the white ares of the display will now be more defined and fill less of the main display area.  This is now much closer to just displaying the pull on the rope.
+
+Each time a file is loaded the Bell-Boy will need to go through calibration (by clicking the calibrate button in the settings menu).  The calibration value is, however, sticky. After a file has been loaded, the relevant number will be retained until calibration is carried out again or another file is loaded.  If you subsequently start a recorded session or a live session (after loading a file and calibrating using that file), then the calibration value will be used for that session.  This enables you to use a previously saved recording to calibrate a bell for training use.
+
+I don't expect this facility (using a saved recording to calibrate) will be used very much and, instead, the calibration process in the user guide will be used.
+
+# How can I analyse a recorded session?
+If the sample session you loaded (and calibrated) is still playing, press stop.  Press the skip forward button.  The centre area of the main session will show a "1" for the first stroke and the handstroke pull, backstroke check and backstroke pull areas of the main display will have white areas in them.  The backstroke check area will not have anything there because the first stroke always starts at stand.
+
+Look closer at the main display area.  You will see some thin red vertical lines.  These represent the angle of the bell.  The middle of each of the two halves of the main display show a reading of -10 degrees this is 10 degrees over balance at each of handstroke (left) and backstroke (right).  Moving away from the -10 degree point you will see the "TDC" markers.  These represent top dead centre, i.e. the open end of the bell facing straight up.  You will see other markers showing the bell as it moves down away from the TDC points.
+
+The strengths (and weaknesses) of the representation I have chosen for the Bell-Boy device may not be immediately apparent.  What is shown on the display is a measure of pull strength at each angle of the bell.  It shows a profile of the pull against angle.  It easily shows someone not letting the bell rise high enough or letting it rise too high and them overpulling.  Smooth or uneven pulls are easily seen.  What is not apparent from this representation is the time that a ringer allows the bell to balance before bringing it down (although see the main user guide because the timing for each half stroke **is** shown in the centre area of the main display where the animated bell is).
+
