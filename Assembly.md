@@ -6,7 +6,7 @@ The hardware comprises:
 
 (a) a Rasberry Pi Zero W (not the Raspberry Pi Zero WH - i.e. not the one that has pre-soldered headers on it) - this is widely available from multiple sellers at a cost of around £10
 
-(b) an SD card containing a configured Arch Linux install and the Bell Boy software.  It needs to be at least 4GB in size but it is difficult to get ones that small, so any size up to 64GB will be fine - make sure you get one from a seller that sells original cards from known good manufacturers.  Cards cost around £15 (watch out for cheaper copies)
+(b) an SD card containing a configured Arch Linux install and the Bell Boy software.  It needs to be at least 4GB in size but it is difficult to get ones that small, so any size up to 64GB will be fine - make sure you get one from a seller that sells original cards from known good manufacturers.  Perhaps try the official Raspberry Pi NOOBS card (even though we are not using NOOBS) - cost around £9.
 
 (c) an Adafruit Precision NXP 9-DOF Breakout Board, this is the IMU that measures the motion of the bell.  Available from many Adafruit distributors.  Cost about £15.  best availability seems to be from Mouser.
 
