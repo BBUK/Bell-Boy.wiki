@@ -52,5 +52,18 @@ If the sample session you loaded (and calibrated) is still playing, press stop. 
 
 Look closer at the main display area.  You will see some thin red vertical lines.  These represent the angle of the bell.  The middle of each of the two halves of the main display show a reading of -10 degrees this is 10 degrees over balance at each of handstroke (left) and backstroke (right).  Moving away from the -10 degree point you will see the "TDC" markers.  These represent top dead centre, i.e. the open end of the bell facing straight up.  You will see other markers showing the bell as it moves down away from the TDC points.
 
-The strengths (and weaknesses) of the representation I have chosen for the Bell-Boy device may not be immediately apparent.  What is shown on the display is a measure of pull strength at each angle of the bell.  It shows a profile of the pull against angle.  It easily shows someone not letting the bell rise high enough or letting it rise too high and them overpulling.  Smooth or uneven pulls are easily seen.  What is not apparent from this representation is the time that a ringer allows the bell to balance before bringing it down (although see the main user guide because the timing for each half stroke **is** shown in the centre area of the main display where the animated bell is).
+The strengths (and weaknesses) of the representation I have chosen for the Bell-Boy device may not be immediately apparent.  What is shown on the display is a measure related to pull strength at each angle of the bell (a profile of the pull against angle).  It easily shows someone not letting the bell rise high enough or letting it rise too high and them overpulling.  Smooth or uneven pulls are easily seen.  What is not apparent from this representation is the time that a ringer allows the bell to balance before bringing it down (although see the main user guide because the timing for each half stroke **is** shown in the centre area of the main display).
 
+# A bit of fun
+
+The last familiarisation exercise involves simulating what happens when the device is attached to a bell.  Place the device on a flat surface and press the "live" control (the one that looks like a light bulb).  You should see something like "Bell not at stand - aborting" appear for a few seconds in the status line.  This message appears because the device will not allow analysis of a ringing session unless it thinks it is attached to a bell at stand.  Let's try to trick the device.  Put the device half on a magazine or something similar like this:
+
+![Magazine mount](https://github.com/BBUK/Bell-Boy/blob/master/images/DeskRotate.png)
+
+The aim is to have the device at between two or twenty degrees from horizontal.  Press the live control again.  You should see some numbers counting up on the status line and a little bell in the centre of the main display.  Now, rotate the device in the direction of the arrow in the picture above, you should see the animated bell move in time to your movements!
+
+Press stop.  Click the file download button.  You should see somewhere in the drop down box a file called Unnamed with the current date and time.  That is a recording of the session you just had but don't try to calibrate it or anything, the calibration process only works with a recording on a real bell.
+
+We've finished this familiarisation session and the last thing to do is the switch the device off. There are two ways of doing this.  The first is through the browser interface.  Try that now by clicking the power control and in the box that pops up, click OK to confirm.  You will see the green light on the device switch off within about 30 seconds or so.
+
+The other way to switch the device off is by holding the power button down for about 5 seconds (and again the device should switch off in the next 30 seconds or so).
