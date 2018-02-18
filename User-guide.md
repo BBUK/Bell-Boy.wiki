@@ -9,7 +9,8 @@
 * [Battery life](#battery-life)
 
 ## Attaching the device to a bell
-
+![Where to mount the Bell-Boy](https://github.com/BBUK/Bell-Boy/blob/master/images/Mounting.png)
+![Stuck on the headstock](https://github.com/BBUK/Bell-Boy/blob/master/images/BBtaped.png)
 
 ## A calibration session
 
