@@ -27,11 +27,37 @@ The Bell-Boy is secured by duct tape as illustrated below.  It just needs one or
 
 ![Stuck on the headstock](https://github.com/BBUK/Bell-Boy/blob/master/images/BBtaped.png)
 
-## A calibration session
-
-
 ## Connecting your computer
+Back in the ringing chamber, start up your computer or tablet.  Go to the wifi settings and connect to the Bell-Boy wifi network.  Accept any security warnings (the network does not have a passphrase associated with it so is completely open).
 
+Once connected to the network, open a browser window and in the address bar type 10.0.0.1 (or http:10.0.0.1) and the home page should appear after a few seconds.  Here is what it should look like and details of the various areas of the screen and the various controls.
+
+[insert image]
+
+Notes:
+
+(1) Wifi has a limited range.  The Bell-Boy seems to work fine when separated from the bell chamber by about five metres or so.  I have not tried anything more than this.  Towers can, however, have much greater distances between ringer and bell so I would like some feedback as to range experienced by users.  If necessary, I can easily provide code and instructions to build a portable wifi repeater with a very sensitive receiver that can be mounted closer to the bell (the spider seems to be a good place for this...)
+
+(2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript on your device's settings menu
+
+## A calibration session
+Once your browser has connected to the Bell-Boy device, it is time to start a calibration session.  This calibration does two things.  The first is to work out how gravity pulls the bell round (so that this effect can be subtracted from the readings presented on the screen).  The second is to use a known point of the bell's motion to calculate a correction value (I call it a nudge) to take account of any slight (less than 5 degrees or so) inaccuracies in the mounting of the device or the bell.
+
+First ring up the bell to which the Bell-Boy is attached.  The Bell-Boy assumes that all recordings start with the bell at stand at handstroke.  It will get terribly confused if you ring the bell up with a recording running or if you start a recording at stand at backstroke.  It won't break anything, you just won't get good results.
+
+To calibrate, get the ringer (or yourself) ready and push the record control - there is no need to enter a file name, just click "Start recording".  If the screen counts up the number of samples received (see the status line) then ring about 10 or so full strokes.  Once you have done these, press the stop control on the browser screen.
+
+There is no need for the calibration strokes to be particularly smooth or accurate and there is no need to rush in starting the calibration session or in stopping the recording once you have finished it.  Take your time.
+
+Then press the settings control and, in the pop up that appears, press the calibrate button and that's it.  The system is now calibrated and is ready to use.
+
+You will note that when you clicked the calibration button, the text of the button changes to have a number appear.  That is just a calibration value and you don't need to know it or use it at all.
+
+Notes:
+
+(1) The software uses something called an Extended Kalman Filter to work out what angle the bell is at any particular time.  The chosen filter is really good but the nature of these things is such that the filter can only provide a best guess.  The bell system is, however, really simple (much simpler than a spaceship, aeroplane or a drone) and there are actually six "known points" in each stroke and (in theory) any of these can be used to provide a fix as to the angle at which the bell is really at.  The Bell-Boy presently only uses two.  When the bell moves from rotational acceleration to deceleration at the hand- or back- halves of the stroke the bell should be with its open end facing directly towards the ground and the software applies a fix at that point.  The other four fix points are with the open end of the bell exactly parallel with the ground which is where the bell's acceleration or deceleration is greatest.  Two of these points are difficult to use for fixing purposes as they appear just after the clapper hits and there is a load of accelerative noise.  The remaining two fix points could be used BUT would require a decent (and fast) peak finding algorithm. [move to technical section]
+
+(2) Most of the bells we have tried the device on report a calibration value of within 3-4% of 886.  This may well be a constant(ish) number across all bells.  It represents (in degrees per second squared) the acceleration and deceleration of the bell when its open end is parallel with the ground and is used to null out the effect of gravity on the bell. [move to technical section]
 
 ## Recording a session
 
