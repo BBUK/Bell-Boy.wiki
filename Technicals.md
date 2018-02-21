@@ -75,7 +75,7 @@ The data that is pulled from the device is either live data (data as the bell is
 
 A= angle, R=angular rate and C=angular acceleration (all in degrees and seconds)
 
-I internally measure angle by having zero degrees is the bell at balance at handstroke and 360 degrees is the bell at balance at backstroke. Thus the entire range of the bell is about -10 to +370 degrees.
+I internally measure angle by having zero degrees as the bell at balance at handstroke and 360 degrees as the bell at balance at backstroke. Thus the entire range of the bell is about -10 to +370 degrees.
 
 ### The back end
 The Pi on which the back end runs is configured in a reasonably standard hostapd configuration to create its own wifi network.  A webserver/websocket handler serves both static pages and deals with the websockets.
