@@ -2,7 +2,6 @@
 Here you can find out how to [assemble](https://github.com/BBUK/Bell-Boy/wiki/Assembly) the Bell-Boy device, what to [do first](https://github.com/BBUK/Bell-Boy/wiki/First%20use%20and%20familiarisation) once you have assembled it and how to [use](https://github.com/BBUK/Bell-Boy/wiki/User-guide) it.
 ![Some Bell-Boys](https://github.com/BBUK/Bell-Boy/blob/master/images/BBstack.png)
 
-
 # How does it all work?
 Like many pieces of technology, it is absolutely not necessary to understand completely how it works in order to use all of its functionality.  That said, some explanation will help ensure you get the best from your device.  First some terminology:
 
