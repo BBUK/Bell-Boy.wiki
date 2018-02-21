@@ -100,8 +100,6 @@ I have yet to decide the purchase route - perhaps look at BellBoard.
 
 This stage is optional.  Once the rubber feet are stuck onto the bottom of the case (I treat the top as the case as the one with the battery cover on it), the result might not be completely level for all sorts of reasons such as the size of the feet warping of the case etc.  Find a very level surface (use a bullseye spirit level) and put the Bell-Boy onto the surface (feet down).  Push each of the corners of the device from the top and see if there is any wobbling.  If there is any pack under the offending foot with tape (I use clear duct tape, it is about 180 microns thick so ideal for this).  Don't worry about cutting the tape so that it fits neatly on the foot just yet, just rip a section off and stick it on the foot.
 
-One you have stopped any wobbling, place a bullseye spirit level on the top of the case and pack under the feet as appropriate to get the device level.  You may have multiple layers of tape on each foot.
-
 Once the device is level trim the tape you have stuck onto each foot with a pair of scissors.  If you angle the scissors to the angle of the side of the foot, it is really easy to get a neat (i.e. almost invisible) result.
 
 ## Calibration
