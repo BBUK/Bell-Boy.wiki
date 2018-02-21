@@ -53,11 +53,8 @@ Then press the settings control and, in the pop up that appears, press the calib
 
 You will note that when you clicked the calibration button, the text of the button changes to have a number appear.  That is just a calibration value and you don't need to know it or use it at all.
 
-Notes:
-
-(1) The software uses something called an Extended Kalman Filter to work out what angle the bell is at any particular time.  The chosen filter is really good but the nature of these things is such that the filter can only provide a best guess.  The bell system is, however, really simple (much simpler than a spaceship, aeroplane or a drone) and there are actually six "known points" in each stroke and (in theory) any of these can be used to provide a fix as to the angle at which the bell is really at.  The Bell-Boy presently only uses two.  When the bell moves from rotational acceleration to deceleration at the hand- or back- halves of the stroke the bell should be with its open end facing directly towards the ground and the software applies a fix at that point.  The other four fix points are with the open end of the bell exactly parallel with the ground which is where the bell's acceleration or deceleration is greatest.  Two of these points are difficult to use for fixing purposes as they appear just after the clapper hits and there is a load of accelerative noise.  The remaining two fix points could be used BUT would require a decent (and fast) peak finding algorithm. [move to technical section]
-
-(2) Most of the bells we have tried the device on report a calibration value of within 3-4% of 886.  This may well be a constant(ish) number across all bells.  It represents (in degrees per second squared) the acceleration and deceleration of the bell when its open end is parallel with the ground and is used to null out the effect of gravity on the bell. [move to technical section]
+Note:
+Most of the bells we have tried the device on report a calibration value of within 3-4% of 886.  This may well be a constant(ish) number across all bells.  It represents (in degrees per second squared) the acceleration and deceleration of the bell when its open end is parallel with the ground and is used to null out the effect of gravity on the bell.  I would like to see what numbers are reported by others as if this is really a constant then I can remove this calibration step.
 
 ## Recording a session
 
