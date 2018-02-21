@@ -91,6 +91,10 @@ The code also take commands from the browser JavaScript so that it knows when to
 
 Note that I don't rely on the Kalman filter absolutely to measure angle.  I use two of the six fix points referred to above to "nudge" the Kalman results slightly.  This improves the accuracy of the angle measurement and hence the accuracy of the gravity extraction algorithm.
 
+The Bell-Boy takes and processes samples at a rate of 200 per second.  Nowhere near this level is needed for the user (about 20 samples per second would be enough) BUT such a rate makes it easier to apply corrections to the reported angles of the bell and allows for a fair amount of smoothing to be applied without unduly affecting the responsiveness of the system.  100 samples/sec would probably be enough but at 200 I am only stressing the Pi's CPU at about 25% so, why not?.
+
+I could probably take the sample rate up to 400/sec but not with the NXP-based IMUs I am presently using because their FIFO's are pretty small (32 samples) and a switch to another process by the kernel could easily result in an overflow.  I do want to experiment further with this and you will see that the PCBs I have designed have mounting positions for MPU6050-based GY-521 breakouts and I may go back to these because they are really well characterised and have bigger FIFO buffers (about 85 samples). 
+
 ### Power
 The Pi had to be battery powered and the user needed to have a way of switching the device on and off.  Even though power-off SD card corruption seems to be much rarer now than with the first Pi and kernel, I still don't like just removing power from the Pi and would rather have a controlled shutdown followed by a power-off.
 
