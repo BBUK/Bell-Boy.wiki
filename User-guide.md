@@ -7,6 +7,7 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 * [Connecting your computer](#connecting-your-computer)
 * [A calibration session](#a-calibration-session)
 * [Recording a session](#recording-a-session)
+* [Skipping through a session](#skipping-through-a-session)
 * [Comparing strokes](#comparing-strokes)
 * [Settings](#settings)
 * [Downloading saved sessions](#downloading-saved-sessions)
@@ -32,7 +33,7 @@ Back in the ringing chamber, start up your computer or tablet.  Go to the wifi s
 
 Once connected to the network, open a browser window and in the address bar type 10.0.0.1 (or http:10.0.0.1) and the home page should appear after a few seconds.  Here is what it should look like and details of the various areas of the screen and the various controls.
 
-[insert image]
+![Main Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/MainScreenGuide.png)
 
 Notes:
 
@@ -49,7 +50,7 @@ To calibrate, get the ringer (or yourself) ready and push the record control - t
 
 There is no need for the calibration strokes to be particularly smooth or accurate and there is no need to rush in starting the calibration session or in stopping the recording once you have finished it.  Take your time.
 
-Then press the settings control and, in the pop up that appears, press the calibrate button and that's it.  The system is now calibrated and is ready to use.
+Once you have stopped recording the calibration session, press the settings control and, in the pop up that appears, press the calibrate button and that's it.  The system is now calibrated and is ready to use.
 
 You will note that when you clicked the calibration button, the text of the button changes to have a number appear.  That is just a calibration value and you don't need to know it or use it at all.
 
@@ -57,7 +58,41 @@ Note:
 Most of the bells we have tried the device on report a calibration value of within 3-4% of 886.  This may well be a constant(ish) number across all bells.  It represents (in degrees per second squared) the acceleration and deceleration of the bell when its open end is parallel with the ground and is used to null out the effect of gravity on the bell.  I would like to see what numbers are reported by others as if this is really a constant then I can remove this calibration step.
 
 ## Recording a session
+The calibration value you have calculated will be retained for all future ringing sessions until the device is switched off or until the browser window is refreshed (refreshing the browser window works like a soft reset).  If you switch off the device or refresh the browser window and don't want to be bothered doing a calibration session again, you can reload the session by downloading the file generated when you first did it (if you recorded the calibration session without entering a filename in the record box it will be called Unnamed with the date and time of the original session appended).  To download this file, see the [downloading saved sessions](#downloading-saved-sessions) section below.
 
+With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button. 
+
+You should see the status line at the bottom of the screen start counting.  If you see an error complaining about the bell not being at stand or moving, try again.  If the bell really is at stand and the device thinks it isn't let me know (it is possible that there are some very unusual bells out there with strange angles for standing the bell).
+
+Once you see the status line counting, the ringer can start ringing.
+
+There is a live view of what is happening on the bell.  Have a look at this screen:
+
+![Recording session](https://github.com/BBUK/Bell-Boy/blob/master/images/Playback.png)
+
+The bell in the middle of the main part of the screen is animated and shows the live position of the bell.  Just under the bell are two numbers, one preceded by "H" and the other by "B".  These are the timings of the handstroke and backstroke halves of each stroke in seconds.  See the [comparing strokes](#comparing-strokes) section later which describes the main usefulness of this facility. 
+
+Once the session has finished press the stop button.  The device then does some calculations on the session and the status line should report on the number of strokes found.  In these calculations, there are some assumptions made about how bells behave.  These should be sensible assumptions but if you regularly see something like "Funny swing found" then let me know.
+
+Notes:
+(1) If you choose a filename that already exists on the device then the old file will be silently overwritten (i.e. without warning).
+(2) There are some forbidden characters for filenames and if you try to start a recording with any of these characters and warning will appear.  
+(3) I commonly use date, bell number, ringer and method for filename so it will be something like "2202-1-Peter-BobDoubles" but you can use anything you like.  There will be a lot of recordings on the device so some consistency might be useful.
+
+## Skipping through a session
+One a session has been recorded (see above) or loaded (see below), it can be analysed stroke by stroke.
+
+With a session loaded, press/click either of the skip forward or skip back buttons.  You should see a display like this:
+
+![Strokes](https://github.com/BBUK/Bell-Boy/blob/master/images/StrokeByStroke.png)
+
+The number in the middle of the main part of the display is the stroke number (one being the first stroke in the session).  The "H" and "B" numbers beneath this are the timings for the handstroke and backstroke halves of the stroke.
+
+Note that in order to present the most useful information there is an interaction with the pull strength parts of the display and the stroke timings which may at first appear illogical.  I have defined each stroke as starting when the bell starts falling at handstroke.  The first stroke of any session, therefore, will have nothing in the backstroke check section of the display (the bell starts at stand).  Each stroke has four components which are (in order) handstroke pull, handstroke check, backstroke pull and backstroke check.
+
+Because ringers are used to feeling the backstroke check and handstroke pull as all part of the same thing (it is just a pull on the rope managing the rise of the bell and its subsequent falling), these are next to each other on the display. The possibly confusing bit is that when, say, stroke two of a session is being displayed (number "2" in the middle), the backstroke check on the leftmost side of the screen is the end of stroke 1 (remember the stroke starts at the start of handstroke pull).  Looked at another way the four main sections of the screen will show the backstroke check part of stroke 1 and the handstroke pull, handstroke check and backstroke pull sections of stroke 2.
+
+The stroke timings, however, operate differently when stroke 2 is displayed the handstroke timing (with the "H") is measured from the start of handstroke pull to the end of handstroke check of stroke 2 and the backstroke timing (with the "B") is measured from the start of backstroke pull to the end of backstroke check of stroke 2 (even though the backstroke check of stroke 2 is not displayed).
 
 ## Comparing strokes
 
