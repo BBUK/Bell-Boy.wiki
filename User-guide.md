@@ -141,7 +141,9 @@ To open this pop-up, just press the settings control.  You will be familiar with
 
 Some ringers have a problem with letting the bell rise high enough, particularly at backstroke.  The target angles setting will put green lines on the display giving the ringer something to aim at.
 
-The 
+The angles section here selects the range of bell angles to display on the screen.
+
+The playback speed alters the speed of playback(!)
 
 ## Shutdown
 You can shutdown the Bell-Boy in two ways.  The first is by holding the power button on the front of the device down for five or six seconds (and the device should then shutdown within the next 30 seconds).  The second is to select the power control in the web interface and then press OK in the resulting pop-up.
@@ -153,7 +155,6 @@ Your Bell-Boy should only be powered with NiMH (nickel metal hydride) or NiCad (
 
 The batteries should last at least 5 hours.  If the battery power gets too low, then the Bell-Boy will automatically power down.  If you have the web interface open then you will see "Low battery warning" appearing in the status bar, this is a five minute warning of an impending automatic shutdown.  
 
-Note:
-(1) It is possible to redesign the circuitry of the Bell-Boy to be more tolerant of non-rechargeable (1.5V) batteries, it is simply a case of adding a zener clamp to the part of the circuit that detects whether the power button is pressed. 
-
 ## Updating the software on your Bell-Boy
+
+[To follow - I need to provide a way of easily updating the software on the Bell-Boy, perhaps by detecting a connection over an Ethernet cable and then downloading and executing an update script from here]
