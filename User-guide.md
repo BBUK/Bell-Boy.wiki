@@ -7,10 +7,10 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 * [Connecting your computer](#connecting-your-computer)
 * [A calibration session](#a-calibration-session)
 * [Recording a session](#recording-a-session)
+* [Downloading saved sessions](#downloading-saved-sessions)
 * [Skipping through a session](#skipping-through-a-session)
 * [Comparing strokes](#comparing-strokes)
 * [Settings](#settings)
-* [Downloading saved sessions](#downloading-saved-sessions)
 * [Shutdown](#shutdown)
 * [Power and battery](#power-and-battery)
 * [Updating the software on your Bell-Boy](#updating-the-software-on-your-bell-boy)
@@ -37,7 +37,7 @@ Once connected to the network, open a browser window and in the address bar type
 
 Notes:
 
-(1) Wifi has a limited range.  The Bell-Boy seems to work fine when separated from the bell chamber by about five metres or so.  I have not tried anything more than this.  Towers can, however, have much greater distances between ringer and bell so I would like some feedback as to range experienced by users.  If necessary, I can easily provide code and instructions to build a portable wifi repeater with a very sensitive receiver that can be mounted closer to the bell (the spider seems to be a good place for this...)
+(1) Wifi has limited range.  The Bell-Boy seems to work fine when separated from the bell chamber by about five metres or so.  I have not tried anything more than this.  Towers can, however, have much greater distances between ringer and bell so I would like some feedback as to range experienced by users.  If necessary, I can easily provide code and instructions to build a portable wifi repeater with a very sensitive receiver that can be mounted closer to the bell (the spider seems to be a good place for this...)
 
 (2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript on your device's settings menu
 
@@ -79,8 +79,19 @@ Notes:
 (2) There are some forbidden characters for filenames and if you try to start a recording with any of these characters and warning will appear.  
 (3) I commonly use date, bell number, ringer and method for filename so it will be something like "2202-1-Peter-BobDoubles" but you can use anything you like.  There will be a lot of recordings on the device so some consistency might be useful.
 
+## Downloading saved sessions
+Every session you record will be saved.  It will either be saved using the file name you give when starting the recording or (if no file name was provided) it will be given a "unnamed" filename with the date and time appended.
+
+To download a previously recorded session, press the cloud download button, select it from the pop up box that appears and then press download
+
+
+Note:
+It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.
+
+ 
+
 ## Skipping through a session
-One a session has been recorded (see above) or loaded (see below), it can be analysed stroke by stroke.
+One a session has been recorded (see above) or loaded (see directly above), it can be analysed stroke by stroke.
 
 With a session loaded, press/click either of the skip forward or skip back buttons.  You should see a display like this:
 
@@ -95,12 +106,23 @@ Because ringers are used to feeling the backstroke check and handstroke pull as 
 The stroke timings, however, operate differently when stroke 2 is displayed the handstroke timing (with the "H") is measured from the start of handstroke pull to the end of handstroke check of stroke 2 and the backstroke timing (with the "B") is measured from the start of backstroke pull to the end of backstroke check of stroke 2 (even though the backstroke check of stroke 2 is not displayed).
 
 ## Comparing strokes
+The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow.
 
+A typical usage would be to either record or load a previously recorded session of a method, place it on the overlay and then record a ringer playing the same method.  See this picture:
+
+![Stroke comparison](https://github.com/BBUK/Bell-Boy/blob/master/images/StrokeComparison.png)  
+
+Of course, a method in a particular ringing session may not start at the same time as in another session in which the method is being rung.  The band could be settling down in rounds longer before the method is called.  This means that there should be a way of aligning the two sessions.  This is done using the pink skip selection control.
+
+This control has three settings main only (white), overlay only (yellow) and both (white and yellow).  The setting chosen here affects what the skip forward and skip backward controls do.
+
+Let's try this.
+
+Record a new session on the bell or load a previously recorded session
 
 ## Settings
 
 
-## Downloading saved sessions
 
 
 ## Shutdown
