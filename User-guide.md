@@ -8,6 +8,7 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 * [A calibration session](#a-calibration-session)
 * [Recording a session](#recording-a-session)
 * [Downloading saved sessions](#downloading-saved-sessions)
+* [Playback a session](#playback-a-session)
 * [Skipping through a session](#skipping-through-a-session)
 * [Comparing strokes](#comparing-strokes)
 * [Settings](#settings)
@@ -93,6 +94,11 @@ Note that downloaded sessions should have calibration applied to them after they
 Note:
 It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.
 
+## Playback a session
+With a session loaded it can be played back.  Just press the play control.  You can pause the session during playback by pressing the pause control.  Press the pause control again to resume playback.
+
+The playback speed can be adjusted. See the [settings](#settings) section below.
+
 ## Skipping through a session
 One a session has been recorded (see above) or loaded (see directly above), it can be analysed stroke by stroke.
 
@@ -143,7 +149,9 @@ Some ringers have a problem with letting the bell rise high enough, particularly
 
 The angles section here selects the range of bell angles to display on the screen.
 
-The playback speed alters the speed of playback(!)
+The playback speed alters the speed of playback(!).
+
+The scale control decides the full scale range of the main display.  300 works well enough but others may be better.  The number is acceleration in degrees per second per second.
 
 ## Shutdown
 You can shutdown the Bell-Boy in two ways.  The first is by holding the power button on the front of the device down for five or six seconds (and the device should then shutdown within the next 30 seconds).  The second is to select the power control in the web interface and then press OK in the resulting pop-up.
