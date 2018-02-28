@@ -72,7 +72,7 @@ There is a live view of what is happening on the bell.  Have a look at this scre
 
 The bell in the middle of the main part of the screen is animated and shows the live position of the bell.  Just under the bell are two numbers, one preceded by "H" and the other by "B".  These are the timings of the handstroke and backstroke halves of each stroke in seconds.  See the [comparing strokes](#comparing-strokes) section later which describes the main usefulness of this facility. 
 
-Once the session has finished press the stop button.  The device then does some calculations on the session and the status line should report on the number of strokes found.  In these calculations, there are some assumptions made about how bells behave.  These should be sensible assumptions but if you regularly see something like "Funny swing found" then let me know.
+Once the session has finished press the stop button.  (It is easier if the session finishes with the bell at stand, just as it normally would).  The device then does some calculations on the session and the status line should report on the number of strokes found.  In these calculations, there are some assumptions made about how bells behave.  These should be sensible assumptions but if you regularly see something like "Funny swing found" then let me know.  Note that the device will work if you record a ringing down session but it will get a bit confused so don't expect it to properly count the number of strokes.
 
 Notes:
 (1) If you choose a filename that already exists on the device then the old file will be silently overwritten (i.e. without warning).
@@ -82,13 +82,16 @@ Notes:
 ## Downloading saved sessions
 Every session you record will be saved.  It will either be saved using the file name you give when starting the recording or (if no file name was provided) it will be given a "unnamed" filename with the date and time appended.
 
-To download a previously recorded session, press the cloud download button, select it from the pop up box that appears and then press download
+To download a previously recorded session, press the cloud download button, select it from the pop up box that appears and then press open.
 
+![File Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/FileDownload.png)
+
+The status bar at the bottom of the screen will start counting the samples that it has loaded and when it has stopped the number of full strokes found will be displayed (much as for a recorded session).
+
+Note that downloaded sessions should have calibration applied to them after they have been downloaded.  This is carried out in the same way as in the [calibration session](#a-calibration-session) section above (press settings and then calibrate).
 
 Note:
 It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.
-
- 
 
 ## Skipping through a session
 One a session has been recorded (see above) or loaded (see directly above), it can be analysed stroke by stroke.
@@ -108,7 +111,7 @@ The stroke timings, however, operate differently when stroke 2 is displayed the 
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow.
 
-A typical usage would be to either record or load a previously recorded session of a method, place it on the overlay and then record a ringer playing the same method.  See this picture:
+A typical usage would be to either record a new session of a method or load a previously recorded session of a method, place it on the overlay and then record a ringer playing the same method.  See this picture:
 
 ![Stroke comparison](https://github.com/BBUK/Bell-Boy/blob/master/images/StrokeComparison.png)  
 
@@ -118,7 +121,15 @@ This control has three settings main only (white), overlay only (yellow) and bot
 
 Let's try this.
 
-Record a new session on the bell or load a previously recorded session
+Record a new session on the bell or load a previously recorded session.  Calibrate it and then press either of the skip forward or skip backward buttons to show a particular stroke.  Then press the yellow heart control.  You will see the yellow overlay appear.  This will be directly on top of the main (white) display, so you won't see any difference between the two strokes.  Now press the skip forward button again, the main (white) display should move forward a stroke but the yellow (overlaid) display should stay as it was.  You can keep track of which stroke is displayed using the numbers in the centre of the main display.
+
+Press the skip selection control (it should change from having a white "eye" to a yellow "eye").  Press the skip forward button again.  The main display should be where it was and the yellow overlay should change.
+
+Press the skip selection control (it should change to have a white and yellow "eyes") and press the skip backward control.  Both main (white) and overlay (yellow) strokes should change.
+
+Press the skip selection control again and it will change back to just having a white "eye".
+
+The general usage for this functionality is to load a session, calibrate it, load it onto the overlay and then record or load another session, calibrate that and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
 
 ## Settings
 
