@@ -131,10 +131,17 @@ Press the skip selection control again and it will change back to just having a 
 
 The general usage for this functionality is to load a session, calibrate it, load it onto the overlay and then record or load another session, calibrate that and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
 
+Note:
+A calibration value should be valid forsolong as the device is on.  If you download a session, however, then the stored calibration value is reset (and you should recalibrate).  Calibrating a loaded session will not affect a session that is stored on the yellow overlay (it has its own calibration value stored).  Whilst I could automate the calibration process I decided not until I know more about how calibration values change across bells.
+
 ## Settings
+To open this pop-up, just press the settings control.  You will be familiar with the calibration button at the bottom of the pop up box.  Let's look at some of the other controls.
 
+![Settings](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)  
 
+Some ringers have a problem with letting the bell rise high enough, particularly at backstroke.  The target angles setting will put green lines on the display giving the ringer something to aim at.
 
+The 
 
 ## Shutdown
 You can shutdown the Bell-Boy in two ways.  The first is by holding the power button on the front of the device down for five or six seconds (and the device should then shutdown within the next 30 seconds).  The second is to select the power control in the web interface and then press OK in the resulting pop-up.
