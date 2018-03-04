@@ -56,7 +56,9 @@ The reason why the LED and switch are mounted this way is that it is then pretty
 
 Stick the foam strip to the back of the battery cover, it will be difficult to slide the battery cover on the first time (with batteries in) but it will soon mould to the right shape.  Also stick the rubber feet to the case (the side that does not have the battery cover on it).  Try to be accurate with these feet, their positioning has a big effect how level and so so accurate the device is in use (and see the levelling section below).
 
-Finally, test fit the PH connector to the Pimoroni shim, check which colour lead goes is +ve and which is -ve and solder the leads to the battery connector tabs.
+Finally, test fit the PH connector to the Pimoroni shim, check which colour lead goes is +ve and which is -ve and solder the leads to the battery connector tabs.  This is what it should look like:
+
+![Internals](https://github.com/BBUK/Bell-Boy/blob/master/images/Internals.png)
 
 ## Testing
 
