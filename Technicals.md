@@ -45,7 +45,7 @@ After struggling with this for a while, I eventually gave up and tried a more co
 
 I experimented with a few different devices:
 
-![Different devices](https://github.com/BBUK/Bell-Boy/blob/master/images/DifferentDevices.JPG)
+![Different devices](https://github.com/BBUK/Bell-Boy/blob/master/images/DifferentDevices.png)
 
 The best (in terms of the best data) was the one with the bar clamp which was designed to be clamped to the headstock and arranged so that the two black boxes are on opposite sides of the bell axle.  I did, however, learn quite a lot in the process and was able to come back to a single IMU solution.
 
