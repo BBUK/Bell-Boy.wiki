@@ -22,7 +22,7 @@ The hardware comprises:
 
 (i) a Micro JST 2.0 PH 2-Pin female connector with flying leads.  This is to connect the Pimoroni LiPo shim to the batteries.  NOTE CAREFULLY these connectors sometimes have red and black leads.  When plugged into the LiPo shim the red lead may go to what the LiPo shim wants as battery -ve and the black lead to battery +ve, accordingly check that whatever lead the LiPo shim expects to be connected to battery -ve (red or black) is connected to battery -ve and whatever the LiPo shim expects as battery +ve to battery +ve.  The LiPo shim has some markings near the connector to help you.
 
-I have made a video to show the construction process: here[to follow]
+I have made a video to show the construction process: [here](https://youtu.be/r8ruEEYFfwo)
 
 In general, however, the steps are:
 
