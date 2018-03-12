@@ -37,28 +37,21 @@ The code out there, whilst incredibly useful, did not solve my problems.  It see
 
 After struggling with this for a while, I eventually gave up and tried a more complex solution which involved using two IMUs each mounted on opposite sides to the axle of the bell along the same diameter.  The IMUs were mounted such that gravity would pull in the same direction on each of them but that tangential acceleration would pull in opposite directions.  Separating out gravity was then case of just adding the two accelerometer readings (and dividing by two) to have a gravity-only signal and subtracting the two readings (and dividing by two) to have a tangential acceleration-only signal.  This worked well but there were quite a few things to look at:
 
-(a)	the IMUs I was using at the time (MPU6050s in a GY-521 breakout) were running on their internal clocks, these are quite accurate but not perfectly so and inevitably, one MPU6050 is producing data at a slightly higher rate than the other.  The worse case I saw was with a 50hz sample rate, one additional sample was being produced by the faster running MPU6050 every 10 or so seconds.  The solution I adopted to keep things in sync was quite simple in the end, the MPU6050s have a FIFO and I could see how many samples were in the FIFO awaiting being pulled, so I just detected when there were more samples awaiting processing in one of the MPU6050s and did a dummy read on that MPU6050 (effectively ditching a sample).  If you look over the code for the Bell-Boy, you will see that I have done a similar thing for the NXP devices I am using now, they have separate FIFOs for the gyro and accelerometer and sync between them needs to be maintained). 
+(a)	the IMUs were running on their internal clocks, these are quite accurate but not perfectly so and inevitably, one MPU6050 is producing data at a slightly higher rate than the other.  The worse case I saw was with a 50hz sample rate, one additional sample was being produced by the faster running MPU6050 every 10 or so seconds.  The solution I adopted to keep things in sync was quite simple in the end, the MPU6050s have a FIFO and I could see how many samples were in the FIFO awaiting being pulled, so I just detected when there were more samples awaiting processing in one of the MPU6050s and did a dummy read on that MPU6050 (effectively ditching a sample).
 
-(b) the two sensors had to be pretty accurately positioned in terms of orientation and distance from the axle of the bell. Mathematical adjustments could be easily applied of course but I could not find a way to adjust for orientation in a way that was automatic and required minimal user calibration.
-
-(c) the device became much harder to construct (and I wanted a device that could be made by anyone).
+(b) the device became much harder to construct (and I wanted a device that could be made by anyone).
 
 I experimented with a few different devices:
 
 ![Different devices](https://github.com/BBUK/Bell-Boy/blob/master/images/DifferentDevices.png)
 
-The best (in terms of the best data) was the one with the bar clamp which was designed to be clamped to the headstock and arranged so that the two black boxes are on opposite sides of the bell axle.  I did, however, learn quite a lot in the process and was able to come back to a single IMU solution.
-
-The single IMU solution used a FXOS8700 and FXAS21002 on a single [breakout](https://www.adafruit.com/product/3463) board 
-and used an extended Kalman filter from [here](https://github.com/hhyyti/dcm-imu).  In addition, for angular acceleration, I simply applied differentiation to the gyro readings.  The result was really transformative and I was getting sub-degree accurate data.  With this new approach, I could adjust for gravity and gravitational effects in a way I was happy with.  Here is a plot of the result - the red line is raw data before gravity adjustment and blue is after adjustment.  (The plot is much noisier than the initial one above because I am applying much less smoothing).
+The best (in terms of the best data) was the one with the bar clamp which was designed to be clamped to the headstock and arranged so that the two black boxes are on opposite sides of the bell axle.  I did, however, learn quite a lot in the process and was able to come back to a solution that did not really need to have the two IMUs mounted that way.  Here is a sample plot:
 
 ![Plot](https://github.com/BBUK/Bell-Boy/blob/master/images/figure_2.png)
 
-Overall, the results from a single sensor approach were now comparable to the two sensor solution but the device would be much easier to construct.   The dual IMU solution would be, I think, still the best approach for a scientific or engineering analysis.  
-
 # How it all works together
 
-In essence the Bell-Boy is a Raspberry Pi zero connected to an IMU and some power circuitry.  It has a standard installation of Arch Linux on it and all packages and configuration is undertaken by a single script ([setupBB.sh](https://github.com/BBUK/Bell-Boy/blob/master/setupBB.sh)).  The software comprises a front end and a back end.
+In essence the Bell-Boy is a Raspberry Pi zero connected to two IMU breakout boards and some power circuitry.  It has a standard installation of Arch Linux on it and all packages and configuration is undertaken by a single script ([setupBB.sh](https://github.com/BBUK/Bell-Boy/blob/master/setupBB.sh)).  The software comprises a front end and a back end.
 
 ### The front end
 The first attempt I had to create a front end was .NET based.  This still used raw data pumped from an Arduino over Bluetooth and rejigged it for display.  Because of various problems I had with this version of the front end, with Bluetooth range and because I wanted the front end to be compatible with all types of devices, I decided after about a month to do this the right way and get the front end browser-based.
@@ -82,18 +75,16 @@ The Pi on which the back end runs is configured in a reasonably standard hostapd
 
 I tried a few different webserver/websocket servers  but settled on websocketd (see [github](https://github.com/joewalnes/websocketd)) as it had a nice interface (communications via stdin and stdout).
 
-### Data from the IMU
-I originally used Python for the code to pull data from the IMU.  This worked well but I could not really get about 50 samples per second.  After experimenting with the dual IMU solution, the single IMU version would need a higher sample rate so that I could introduce some smoothing to the data without introducing too much delay.  This resulted in a bit of C code in [bb_dcmimu.c](https://github.com/BBUK/Bell-Boy/blob/master/bb_dcmimu/bb_dcmimu.c).
+### Data from the IMUs
+I originally used Python for the code to pull data from the IMU.  This worked well but I could not really get about 50 samples per second.  I wanted to introduce some smoothing to the data without introducing too much delay so that required a higher sample rate.  This resulted in a bit of C code in [grabber.c](https://github.com/BBUK/Bell-Boy/blob/master/grabber/grabber.c).
 
-This uses the standard Linux smbus handlers to pull data from the two sensors (gyro and accelerometer) on the IMU, puts them into the extended Kalman filter, takes the result of that and formats it for presentation to the websocket server and that pushes it onward to the browser JavaScript.
+This uses the standard Linux smbus handlers to pull data from the two sensors (gyro and accelerometer) on the IMUs, puts them into the extended Kalman filter, takes the result of that and formats it for presentation to the websocket server and that pushes it onward to the browser JavaScript.
 
 The code also take commands from the browser JavaScript so that it knows when to start taking samples or doing anything else such as uploading a previously recorded session.  Have a look at the comments to the code where the various commands and parameters are described.
 
 Note that I don't rely on the Kalman filter absolutely to measure angle.  I use two of the six fix points referred to above to "nudge" the Kalman results slightly.  This improves the accuracy of the angle measurement and hence the accuracy of the gravity extraction algorithm.
 
-The Bell-Boy takes and processes samples at a rate of 200 per second.  Nowhere near this level is needed for the user (about 20 samples per second would be enough) BUT such a rate makes it easier to apply corrections to the reported angles of the bell and allows for a fair amount of smoothing to be applied without unduly affecting the responsiveness of the system.  100 samples/sec would probably be enough but at 200 I am only stressing the Pi's CPU at about 25% so, so, ther's  not really a reason to change, although I might reduce the rate at which data is sent to the browser to help reduce wifi bandwidth requirements.
-
-I could probably take the sample rate up to 400/sec but not with the NXP-based IMUs I am presently using because their FIFO's are pretty small (32 samples) and a switch to another process by the kernel could easily result in an overflow.  I do want to experiment further with this and you will see that the PCBs I have designed have mounting positions for MPU6050-based GY-521 breakouts and I may go back to these because they are really well characterised and have bigger FIFO buffers (about 85 samples). 
+The Bell-Boy takes and processes samples at a rate of 200 per second.  Nowhere near this level is needed for the user (about 20 samples per second would be enough) BUT such a rate makes it easier to apply corrections to the reported angles of the bell and allows for a fair amount of smoothing to be applied without unduly affecting the responsiveness of the system.  100 samples/sec would probably be enough but at 200 I am only stressing the Pi's CPU at about 25% so, so, there's  not really a reason to change, although I might reduce the rate at which data is sent to the browser to help reduce wifi bandwidth requirements.
 
 ### Power
 The Pi had to be battery powered and the user needed to have a way of switching the device on and off.  Even though power-off SD card corruption seems to be much rarer now than with the first Pi and kernel, I still don't like just removing power from the Pi and would rather have a controlled shutdown followed by a power-off.
