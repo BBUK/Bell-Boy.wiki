@@ -49,17 +49,13 @@ First ring up the bell to which the Bell-Boy is attached.  The Bell-Boy assumes 
 
 To calibrate, get the ringer (or yourself) ready and push the record control - there is no need to enter a file name, just click "Start recording".  If the screen counts up the number of samples received (see the status line) then ring about 10 or so full strokes.  Once you have done these, press the stop control on the browser screen.
 
+You might note that the white lines at the top of the display are going "off-the-scale".  That's fine for the moment as the system does not yet know how gravity is affecting the bell so is not compensating for it.  When you press stop the calibration will run automatically (and silently).  You will not need to do anything more.  You can test this by pressing the skip forward button, that will show the first stroke and the "off-scale" displays should look far more sensible. 
+
 There is no need for the calibration strokes to be particularly smooth or accurate and there is no need to rush in starting the calibration session or in stopping the recording once you have finished it.  Take your time.
 
-Once you have stopped recording the calibration session, press the settings control and, in the pop up that appears, press the calibrate button and that's it.  The system is now calibrated and is ready to use.
-
-You will note that when you clicked the calibration button, the text of the button changes to have a number appear.  That is just a calibration value and you don't need to know it or use it at all.
-
-Note:
-Most of the bells we have tried the device on report a calibration value of within 3-4% of 886.  This may well be a constant(ish) number across all bells.  It represents (in degrees per second squared) the acceleration and deceleration of the bell when its open end is parallel with the ground and is used to null out the effect of gravity on the bell.  I would like to see what numbers are reported by others as if this is really a constant then I can remove this calibration step.
+The calibration value will be retained for all future ringing sessions until the device is switched off or until the browser window is refreshed (refreshing the browser window works like a soft reset).  If you switch off the device or refresh the browser window and don't want to be bothered doing a calibration session again, you can reload the session by downloading the file generated when you first did it (if you recorded the calibration session without entering a filename in the record box it will be called Unnamed with the date and time of the original session appended).  To download this file, see the [downloading saved sessions](#downloading-saved-sessions) section below.
 
 ## Recording a session
-The calibration value you have calculated will be retained for all future ringing sessions until the device is switched off or until the browser window is refreshed (refreshing the browser window works like a soft reset).  If you switch off the device or refresh the browser window and don't want to be bothered doing a calibration session again, you can reload the session by downloading the file generated when you first did it (if you recorded the calibration session without entering a filename in the record box it will be called Unnamed with the date and time of the original session appended).  To download this file, see the [downloading saved sessions](#downloading-saved-sessions) section below.
 
 With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button. 
 
@@ -89,7 +85,7 @@ To download a previously recorded session, press the cloud download button, sele
 
 The status bar at the bottom of the screen will start counting the samples that it has loaded and when it has stopped the number of full strokes found will be displayed (much as for a recorded session).
 
-Note that downloaded sessions should have calibration applied to them after they have been downloaded.  This is carried out in the same way as in the [calibration session](#a-calibration-session) section above (press settings and then calibrate).
+Note that downloaded sessions will have calibration applied to them automatically after they have been downloaded.
 
 Note:
 It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.
@@ -127,7 +123,7 @@ This control has three settings main only (white), overlay only (yellow) and bot
 
 Let's try this.
 
-Record a new session on the bell or load a previously recorded session.  Calibrate it and then press either of the skip forward or skip backward buttons to show a particular stroke.  Then press the yellow heart control.  You will see the yellow overlay appear.  This will be directly on top of the main (white) display, so you won't see any difference between the two strokes.  Now press the skip forward button again, the main (white) display should move forward a stroke but the yellow (overlaid) display should stay as it was.  You can keep track of which stroke is displayed using the numbers in the centre of the main display.
+Record a new session on the bell or load a previously recorded session.  Then press either of the skip forward or skip backward buttons to show a particular stroke.  Then press the yellow heart control.  You will see the yellow overlay appear.  This will be directly on top of the main (white) display, so you won't see any difference between the two strokes.  Now press the skip forward button again, the main (white) display should move forward a stroke but the yellow (overlaid) display should stay as it was.  You can keep track of which stroke is displayed using the numbers in the centre of the main display.
 
 Press the skip selection control (it should change from having a white "eye" to a yellow "eye").  Press the skip forward button again.  The main display should be where it was and the yellow overlay should change.
 
@@ -135,13 +131,10 @@ Press the skip selection control (it should change to have a white and yellow "e
 
 Press the skip selection control again and it will change back to just having a white "eye".
 
-The general usage for this functionality is to load a session, calibrate it, load it onto the overlay and then record or load another session, calibrate that and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
-
-Note:
-A calibration value should be valid forsolong as the device is on.  If you download a session, however, then the stored calibration value is reset (and you should recalibrate).  Calibrating a loaded session will not affect a session that is stored on the yellow overlay (it has its own calibration value stored).  Whilst I could automate the calibration process I decided not until I know more about how calibration values change across bells.
+The general usage for this functionality is to load a session, push it onto the overlay, record or load another session and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
 
 ## Settings
-To open this pop-up, just press the settings control.  You will be familiar with the calibration button at the bottom of the pop up box.  Let's look at some of the other controls.
+To open this pop-up, just press the settings control.  Let's look at some of the controls.
 
 ![Settings](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)  
 
