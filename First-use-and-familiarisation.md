@@ -33,20 +33,10 @@ Click the down button in the selectbox and choose the "FirstSample" file.  Then 
 
 ![File Screen Guide](https://github.com/BBUK/Bell-Boy/blob/master/images/FileLoaded.png)
 
-You will see that more of the controls are now coloured and therefore available.  Press the play icon (the green control with a right pointing arrow on it).  This starts the playback of the loaded sample.  The first thing you will notice is white areas appearing in the main display area and an animated bell in the middle of the area.  These areas show the acceleration experienced by the bell and the position of the bell as it changes.  At this stage, however, the white areas are showing pretty much garbage because they are not only showing how hard the rope is being pulled but also the (many times greater) effect of gravity pulling the bell down.  The gravitational effects have to be removed first.  
-
-To remove gravitational effects, wait for the sample to stop playing or press the green stop control (it is a square where the play control was previously).  Then press the settings control (the pink(ish) cog) and you should see this screen:
-
-![Settings Screen](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)
- 
-At the bottom of the box that has appeared you will see a calibration button.  Click it. The button should change so that it shows a number.  Whilst this number is not important for the day to day usage of the Bell-Boy device (see the technicals page - to follow) for more detail of what it represents, it is important to understand how to use the calibration.
-
-Press play again, the white ares of the display will now be more defined and fill less of the main display area.  This is now much closer to just displaying the pull on the rope.
-
-Each time a file is loaded the Bell-Boy will need to go through calibration (by clicking the calibrate button in the settings menu).  The calibration value is, however, sticky. After a file has been loaded, the relevant number will be retained until calibration is carried out again or another file is loaded.  If you subsequently start a recorded session or a live session (after loading a file and calibrating using that file), then the calibration value will be used for that session.  This enables you to use a previously saved recording to calibrate a bell for training use.
+You will see that more of the controls are now coloured and therefore available.  Press the play icon (the green control with a right pointing arrow on it).  This starts the playback of the loaded sample.  The first thing you will notice is white areas appearing in the main display area and an animated bell in the middle of the area.  These areas show the acceleration experienced by the bell and the position of the bell as it changes. 
 
 # How can I analyse a recorded session?
-If the sample session you loaded (and calibrated) is still playing, press stop.  Press the skip forward button.  The centre area of the main session will show a "1" for the first stroke and the handstroke pull, backstroke check and backstroke pull areas of the main display will have white areas in them.  The backstroke check area will not have anything there because the first stroke always starts at stand.
+If the sample session you loaded is still playing, press stop.  Press the skip forward button.  The centre area of the main session will show a "1" for the first stroke and the handstroke pull, backstroke check and backstroke pull areas of the main display will have white areas in them.  The backstroke check area will not have anything there because the first stroke always starts at stand.
 
 Look closer at the main display area.  You will see some thin red vertical lines.  These represent the angle of the bell.  The middle of each of the two halves of the main display show a reading of -10 degrees this is 10 degrees over balance at each of handstroke (left) and backstroke (right).  Moving away from the -10 degree point you will see the "TDC" markers.  These represent top dead centre, i.e. the open end of the bell facing straight up.  You will see other markers showing the bell as it moves down away from the TDC points.
 
@@ -60,7 +50,7 @@ The last familiarisation exercise involves simulating what happens when the devi
 
 The aim is to have the device at between two or twenty degrees from horizontal.  Press the live control again.  You should see some numbers counting up on the status line and a little bell in the centre of the main display.  Now, rotate the device in the direction of the arrow in the picture above, you should see the animated bell move in time to your movements!
 
-Press stop.  Click the file download button.  You should see somewhere in the drop down box a file called Unnamed with the current date and time.  That is a recording of the session you just had but don't try to calibrate it or anything, the calibration process only works with a recording on a real bell.
+Press stop.  Click the file download button.  You should see somewhere in the drop down box a file called Unnamed with the current date and time.
 
 We've finished this familiarisation session and the last thing to do is the switch the device off. There are two ways of doing this.  The first is through the browser interface.  Try that now by clicking the power control and in the box that pops up, click OK to confirm.  You will see the green light on the device switch off within about 30 seconds or so.
 
