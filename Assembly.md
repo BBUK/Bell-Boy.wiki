@@ -6,9 +6,7 @@ The hardware comprises:
 
 (a) a Raspberry Pi Zero W (with wifi on board) not the Zero WH (with a header on it). This is widely available from multiple sellers at a cost of around £10.
 
-(b) wifi.  There are three options.  One is just to use the Zero W's internal wifi - this was extensively used in testing but its range was sometimes a bit marginal (its antenna is really close to a large block of metal, the headstock, so this is understandable).  At the time of writing some new firmware was being tested for the Zero W's onboard wifi so the situation may improve.   The next option is to use the Modmypi usb wifi [unit](https://www.modmypi.com/raspberry-pi/communication-1068/wifi-wireless-1070/pi-zero-wifi-micro-usb-wifi-dongle). 
- This fits entirely within the case of the Bell-Boy and works quite well (cost around £8).  The best solution in terms of range will be a larger usb wifi board with an external antenna and I am currently evaluating what will be best to use. 
- Note that an external antenna means that a slot will need to be cut into the case and also that calibration (see below) will have to take place without the wifi dongle attached (i.e. using the Pi's onboard wifi).  The software detects what's plugged into it and will always use the wifi plugged into the USB port before the onboard wifi.
+(b) wifi.  There are two options.  One is just to use the Zero W's internal wifi - this was extensively used in testing but its range was sometimes a bit marginal (its antenna is really close to a large block of metal, the headstock, so this is understandable).  At the time of writing some new firmware was being tested for the Zero W's onboard wifi so the situation may improve.   The preferred option is to use an USB wifi adapter.  There are many of these on the market but not all of them work in Access Point (router) mode in Linux.  The device I have successfully used has a USB ID of 148f:5370 and uses the Ralink RT5370 driver.  Picture below.  Note that: (a) use of a USB wifi adapter requires a USB to microUSB OTG Converter Shim which are very widely available like [this one](https://shop.pimoroni.com/products/usb-to-microusb-otg-converter-shim); (b) that an external antenna means that a slot will need to be cut into the case to fit; and (c) also that calibration (see below) will have to take place without the wifi dongle attached (i.e. using the Pi's onboard wifi).  The software detects what's plugged into it and will always use the wifi plugged into the USB port before the onboard wifi so the onboard wifi is used if nothing is plugged into the Pi's USB port.
 
 (c) an SD card containing a configured Arch Linux install and the Bell Boy software.  It needs to be at least 4GB in size but it is difficult to get ones that small, so any size up to 64GB will be fine - make sure you get one from a seller that sells original cards from known good manufacturers.  Perhaps try the official Raspberry Pi NOOBS card (even though we are not using NOOBS) - cost around £9.
 
@@ -26,13 +24,13 @@ The hardware comprises:
 
 (j) a Micro JST 2.0 PH 2-Pin female connector with flying leads.  This is to connect the Pimoroni LiPo shim to the batteries.  NOTE CAREFULLY these connectors sometimes have red and black leads.  When plugged into the LiPo shim the red lead may go to what the LiPo shim wants as battery -ve and the black lead to battery +ve, accordingly check that whatever lead the LiPo shim expects to be connected to battery -ve (red or black) is connected to battery -ve and whatever the LiPo shim expects as battery +ve to battery +ve.  The LiPo shim has some markings near the connector to help you.
 
-I have made a video to show some parts of the construction process: [here](https://youtu.be/r8ruEEYFfwo)
+I have made a video to show some parts of the construction process: [here](https://youtu.be/r8ruEEYFfwo).  This video was prepared before I decided on using an USB wifi adapter.
 
 The construction steps are:
 
 ### Prepare the case
 
-Put the PCB in the half of the case with the battery compartment so you can see where it fits.  You should be able to see the component markings and just above them you will see spaces for two, two pin headers.  This is where the power button and power LED fit.  With a pencil mark on the case a point directly in line with these headers so you know where to make the holes.  Take out the PCB and put the two halves of the case together (this is just for support for the next step).  You will want to make two holes, one for the LED (3mm) and one for the push switch (5mm). The see the video for the placing of these holes (it is fairly critical).
+Put the PCB in the half of the case with the battery compartment so you can see where it fits.  You should be able to see the component markings and just above them you will see spaces for two, two pin headers.  This is where the power button and power LED fit.  With a pencil mark on the case a point directly in line with these headers so you know where to make the holes.  Take out the PCB and put the two halves of the case together (this is just for support for the next step).  You will want to make two holes, one for the LED (3mm) and one for the push switch (5mm). The see the video for the placing of these holes (it is fairly critical).  Note that at this stage it is probably not best to cut the slot for the USB wifi adapter.
 
 Once the holes have been made, affix the battery terminals to the case.  If you are buying your own case you will have a choice of battery terminals, the best ones to use are the ones with the "deep" slot - try the different types, you will then know what I mean.  There may not be a complete set of the "right" double terminals but there will always be enough to do what you want.  The terminals should be configured so that the batteries are in serial configuration, supplying about 3.6V (3x 1.2V) to the LiPo shim.  Glue the terminals to the case, I guess epoxy would be best but all purpose adhesive (not water based) will probably also work.
 
@@ -58,23 +56,27 @@ Fit the switch to the case and then screw the PCB into the case.  You may need t
 
 The reason why the LED and switch are mounted this way is that it is then pretty easy to take the board out.
 
-Affix a sticky pad to the PCB to help support the Pi.  Solder the Pi to the PCB.    Solder the three flying wires from the Pimoroni Shim to the PCB.
+Affix a sticky pad to the PCB to help support the Pi.  Solder the Pi to the PCB.    Solder the three flying wires from the Pimoroni LiPo Shim to the PCB.
+
+Test fit the USB wifi adapter but placing the OTG shim into the end of the adapter and then plugging it into the Pi.  Mark on the case where the slot needs to be cut and cut the slot (I use a hot wire cutter but other methods are possible.  Both halves of the case will need a slot cut into them.  Screw the PCB into the case and then for security put a cable tie around the USB wifi adapter tighten it and glue it in place (this is to stop the USB wifi adapter being pulled out).  See image below.  Let the glue set.
 
 Stick the foam strip to the back of the battery cover, it will be difficult to slide the battery cover on the first time (with batteries in) but it will soon mould to the right shape.  Also stick the rubber feet to the case (the side that does not have the battery cover on it).  Try to be accurate with these feet, their positioning has a big effect how level and so so accurate the device is in use (and see the levelling section below).
 
-Finally, test fit the PH connector to the Pimoroni shim, check which colour lead goes is +ve and which is -ve and solder the leads to the battery connector tabs.  This is what it should look like:
+Finally, test fit the PH connector to the Pimoroni shim, check which colour lead goes is +ve and which is -ve and solder the leads to the battery connector tabs.  Make sure that the power leads don't snag against the SD card (push them to one side of the SD card).
+
+This is what it should look like:
 
 ![Internals](https://github.com/BBUK/Bell-Boy/blob/master/images/Internals.png)
 
 ## Testing
 
-Put the SD card (after programming - see below) into the Pi and push and hold the power button down for around six seconds the LED should glow brightly, then release the button.   The device is now on.
+Put the SD card (after programming - see below) into the Pi (the PCB will need to be out of the case to do this) and push and hold the power button down for around six seconds the LED should glow brightly, then release the button.   The device is now on.
 
 To switch it off, you can do so by either using the web console or by pushing the power button for about five seconds (minimum) or until it goes off completely (about 10-15 seconds).  Then release the button.
 
 ## Preparing the SD card
 
-This section just covers the basics of the Bell-Boy software installation.  The code is open source and can be freely downloaded but the icons used by the browser interface, whilst free to be included in a website or a product, are licensed from a professional designer so can not be supplied in a separately downloadable form.  If you buy the pack from me (see below) the programmed SD card I will supply will have these icons on it.  Otherwise get in touch and I can e-mail the icon images to you. 
+This section just covers the basics of the Bell-Boy software installation.  The code is open source and can be freely downloaded but the icons used by the browser interface, whilst free to be included in a website or a product, are licensed from a professional designer so can not be supplied in a separately downloadable form.  There is a password protected file and I can supply the password to anyone who wants to build the device (probably via BellBoard). If you buy the pack from me (see below) the programmed SD card I will supply will have these icons on it. 
 
 The software that runs the Bell-Boy is installed in a Linux environment - one particular Linux distribution called Arch Linux is used.
 
@@ -92,7 +94,7 @@ You will see lots of text going up the screen whilst everything is being install
 
 ## Packs of parts
 
-I am going to make packs of the parts available for purchase. These packs will include everything needed to make your own Bell-Boy device apart from the Raspberry Pi (because sellers limit sales to one per person).  I will probably also do things such as prepare and level the case for you (see below).
+I am going to make packs of the parts available for purchase. These packs will include everything needed to make your own Bell-Boy device apart from the Raspberry Pi (because sellers limit sales to one per person).
 
 I have yet to decide the purchase route - perhaps look at BellBoard.
 
@@ -112,3 +114,5 @@ First prepare a very flat surface (you will need a bullseye spirit level or some
 
 After all four orientations have been read, the program will print out some text with numbers on it and that's it.  You can then shut the machine down using:
 `sync && shutdown -h now`
+
+One calibration is complete, you can plug in the USB wifi adapter and your device is now finished.
