@@ -85,9 +85,13 @@ The first step is to install Arch Linux onto the SD card.  Follow the instructio
 Once that is complete then the next stage of configuration happens on the Pi itself.  You will need to have access to the command line of the Pi and the best way to do that is to use a USB ethernet connector and to connect to it over SSH.  The PCB is designed so that you can attach the USB ethernet device to the Pi even after the PCB has been assembled.  The initial username:password combination is alarm:alarm.  Then enter the following commands
 
 `su root (type "root" as the password)`
+
 `cd ~`
+
 `wget https://github.com/BBUK/Bell-Boy/raw/master/setupBB.sh`
+
 `chmod a+x setupBB.sh`
+
 `./setupBB.sh`
 
 You will see lots of text going up the screen whilst everything is being installed and configured.  It should automatically shut down if everything is OK.
