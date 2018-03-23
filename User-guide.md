@@ -73,7 +73,7 @@ Once the session has finished press the stop button.  (It is easier if the sessi
 
 Notes:
 (1) If you choose a filename that already exists on the device then the old file will be silently overwritten (i.e. without warning).
-(2) There are some forbidden characters for filenames and if you try to start a recording with any of these characters and warning will appear.  
+(2) There are some forbidden characters for filenames and if you try to start a recording with any of these characters a warning will appear.  
 (3) I commonly use date, bell number, ringer and method for filename so it will be something like "2202-1-Peter-BobDoubles" but you can use anything you like.  There will be a lot of recordings on the device so some consistency might be useful.
 
 ## Downloading saved sessions
