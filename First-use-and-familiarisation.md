@@ -44,13 +44,13 @@ The strengths (and weaknesses) of the representation I have chosen for the Bell-
 
 # A bit of fun
 
-The last familiarisation exercise involves simulating what happens when the device is attached to a bell.  Place the device on a flat surface and press the "live" control (the one that looks like a light bulb).  You should see something like "Bell not at stand - aborting" appear for a few seconds in the status line.  This message appears because the device will not allow analysis of a ringing session unless it thinks it is attached to a bell at stand.  Let's try to trick the device.  Put the device half on a magazine or something similar like this:
+The last familiarisation exercise involves simulating what happens when the device is attached to a bell.  Place the device on a flat surface and press the "record" control (the one that is leftmost on the top line) and then the start recording button.  You should see something like "Bell not at stand - aborting" appear for a few seconds in the status line.  This message appears because the device will not allow analysis of a ringing session unless it thinks it is attached to a bell at stand.  Let's try to trick the device.  Put the device upside down half on a magazine or something similar like this:
 
 ![Magazine mount](https://github.com/BBUK/Bell-Boy/blob/master/images/DeskRotate.png)
 
-The aim is to have the device at between two or twenty degrees from horizontal.  Press the live control again.  You should see some numbers counting up on the status line and a little bell in the centre of the main display.  Now, rotate the device in the direction of the arrow in the picture above, you should see the animated bell move in time to your movements!
+The aim is to have the device at between two or twenty degrees from horizontal.  Press start a recording again.  You should see some numbers counting up on the status line and a little bell in the centre of the main display.  Now, rotate the device in the direction of the arrow in the picture above, you should see the animated bell move in time to your movements!
 
-Press stop.  Click the file download button.  You should see somewhere in the drop down box a file called Unnamed with the current date and time.
+Press stop.  Click the file download button.  You should see somewhere in the drop down box two files called Unnamed with the current date and time.
 
 We've finished this familiarisation session and the last thing to do is the switch the device off. There are two ways of doing this.  The first is through the browser interface.  Try that now by clicking the power control and in the box that pops up, click OK to confirm.  You will see the green light on the device switch off within about 30 seconds or so.
 
