@@ -76,7 +76,7 @@ The Pi on which the back end runs is configured in a reasonably standard hostapd
 I tried a few different webserver/websocket servers  but settled on websocketd (see [github](https://github.com/joewalnes/websocketd)) as it had a nice interface (communications via stdin and stdout).
 
 ### Data from the IMUs
-I originally used Python for the code to pull data from the IMU.  This worked well but I could not really get about 50 samples per second.  I wanted to introduce some smoothing to the data without introducing too much delay so that required a higher sample rate.  This resulted in a bit of C code in [grabber.c](https://github.com/BBUK/Bell-Boy/blob/master/grabber/grabber.c).
+I originally used Python for the code to pull data from the IMU.  This worked well but I could not really get above about 50 samples per second.  I wanted to introduce some smoothing to the data without introducing too much delay so that required a higher sample rate.  This resulted in a bit of C code in [grabber.c](https://github.com/BBUK/Bell-Boy/blob/master/grabber/grabber.c).
 
 This uses the standard Linux smbus handlers to pull data from the two sensors (gyro and accelerometer) on the IMUs, puts them into the extended Kalman filter, takes the result of that and formats it for presentation to the websocket server and that pushes it onward to the browser JavaScript.
 
