@@ -118,3 +118,6 @@ After all four orientations have been read, the program will print out some text
 `sync && shutdown -h now`
 
 One calibration is complete, you can plug in the USB wifi adapter and your device is now finished.
+
+### Licence
+Licensed under the TAPR Open Hardware License (www.tapr.org/OHL)
