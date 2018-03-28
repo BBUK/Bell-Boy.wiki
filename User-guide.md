@@ -88,7 +88,7 @@ The status bar at the bottom of the screen will start counting the samples that 
 Note that downloaded sessions will have calibration applied to them automatically after they have been downloaded.
 
 Note:
-It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.
+It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.  To do this go to (say) windows explorer and type \\10.0.0.1\ in the location bar.  You should then see the relevant folder with the bell recordings in it.  If you are asked to enter a user name, type "root" and that should do the trick.
 
 ## Playback a session
 With a session loaded it can be played back.  Just press the play control.  You can pause the session during playback by pressing the pause control.  Press the pause control again to resume playback.
