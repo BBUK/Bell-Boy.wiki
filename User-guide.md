@@ -21,7 +21,7 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 (Safety first - all bells must be down before entering the bell chamber.)
 Presently the Bell-Boy is designed to be mounted on the top of the headstock.  It can be mounted power button left or power button right (the software detects which orientation it is in and adjusts automatically).  See the two ticked pictures below.  Do not mount the Bell-Boy at an angle (the picture with the cross) but don't worry about getting the Bell-Boy sides exactly parallel with the sides of the headstock, just accurate by sight or by touch will be sufficient).
 
-I am aware that some headstocks have curved tops which won't suit the preferred mounting position so you can also mount the device on the side of the headstock with the wifi aerial pointing up.  As long as the aerial points up it does not matter which side of the headstock the device is mounted but you should ensure that the long side of the device is as close to parallel with the ground as you can sensibly get it.  I may in future add another mounting position on the wheel.
+I am aware that some headstocks have curved tops which won't suit the preferred mounting position so you can also mount the device on the side of the headstock with the wifi aerial pointing up.  As long as the aerial points up it does not matter which side of the headstock the device is mounted but you should ensure that the long side of the device is as close to parallel with the ground as you can sensibly get it.  As a future extension and if there is demand I may add another mounting position on the wheel.
 
 ![Where to mount the Bell-Boy](https://github.com/BBUK/Bell-Boy/blob/master/images/Mounting.png)
 
