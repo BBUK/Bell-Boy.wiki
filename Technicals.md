@@ -7,8 +7,6 @@ To give non-bell-ringers an idea of what's involved, the bell starts with its op
 
 To ring the bell, the ringer pulls the sally, taking the bell off the stay, through the balance point and the bell then falls by gravity and rises to the other side.  The bell ringer then controls the rise of the bell by using the sally to check the speed of the bell so that it just about reaches the balance point and then continues the pull to take the bell down again.    The arrangement is such that the slider allows the bell to go slightly beyond the balance point on each half of the stroke.
 
-A nice diagram showing the arrangement is [here](https://www.bellsofstmarys.org.uk/information/bell-ringing). 
-
 An [article](http://www.jaharrison.me.uk/New/Articles/PullometerChallenge.pdf) in "The Ringing World" magazine was pointed out to me in January 2017.  This describes the author's efforts in making and trying to get others to make a "pullometer" to measure the how hard the sally is being pulled.
 
 # Investigations
