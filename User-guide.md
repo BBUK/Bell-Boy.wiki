@@ -19,13 +19,17 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 
 ## Attaching the device to a bell
 (Safety first - all bells must be down before entering the bell chamber.)
-Presently the Bell-Boy is designed to be mounted on the top of the headstock.  It can be mounted power button left or power button right (the software detects which orientation it is in and adjusts automatically).  See the two ticked pictures below.  Do not mount the Bell-Boy at an angle (the picture with the cross) but don't worry about getting the Bell-Boy sides exactly parallel with the sides of the headstock, just accurate by sight or by touch will be sufficient).
+The Bell-Boy is designed to be magnetically mounted on the side of the headstock in line with the gudgeon pins.  There are two metal washers inside the base of the Bell-Boy which are attracted to a magnet attached to the headstock.
 
-I am aware that some headstocks have curved tops which won't suit the preferred mounting position so you can also mount the device on the side of the headstock with the wifi aerial pointing up.  As long as the aerial points up it does not matter which side of the headstock the device is mounted but you should ensure that the long side of the device is as close to parallel with the ground as you can sensibly get it.  As a future extension and if there is demand I may add another mounting position on the wheel.
+If you have metal headstocks in your tower, affixing the magnet to the headstock is a simple matter of clipping it on (but be careful, the magnets are strong and fragile).  If you have a wooden headstock, then you can either screw the magnet on (they have a countersunk hole for this purpose), or if you are not comfortable with placing screwholes in your headstock, you can glue the magnet on (I have successfully used hot melt glue).   
+
+Note that I put non-slip tape on each side of the magnet to help prevent the Bell-Boy slipping once it is affixed.
+
+The magnet can be placed on either side of the headstock (the software detects which orientation it is in and adjusts automatically).  To affix the Bell-Boy to the headstock, position it with the label towards you and the LED down and clip it onto the magnet.  See the pictures below.  Do not mount the Bell-Boy at an angle but don't worry about placing it absolutely square, just accurate by sight will be sufficient.
 
 ![Where to mount the Bell-Boy](https://github.com/BBUK/Bell-Boy/blob/master/images/Mounting.png)
 
-The Bell-Boy is secured by duct tape as illustrated below.  It just needs one or two thickness of tape all the way round.  Once taped onto the headstock, power on the device (press the button on the front for 5-6 seconds until the LED lights) and you can then leave the bell chamber.
+Once affixed onto the headstock, power on the device (press the button on the top for 2-3 seconds until the LED lights) and you can then leave the bell chamber.
 
 ![Stuck on the headstock](https://github.com/BBUK/Bell-Boy/blob/master/images/BBtaped.png)
 
@@ -43,21 +47,17 @@ Notes:
 (2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript, HTML5 and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript on your device's settings menu.
 
 ## A calibration session
-Once your browser has connected to the Bell-Boy device, it is time to start a calibration session.  This calibration does two things.  The first is to work out how gravity pulls the bell round (so that this effect can be subtracted from the readings presented on the screen).  The second is to use a known point of the bell's motion to calculate a correction value (I call it a nudge) to take account of any slight (less than 5 degrees or so) inaccuracies in the mounting of the device or the bell.
+The Bell-Boy will need to be calibrated each time it is attached to a bell or powered off.  The calibration process is simply allowing the bell to rest in the down position for about 20 seconds and then raising the bell pretty much normally.  
 
-First ring up the bell to which the Bell-Boy is attached.  The Bell-Boy assumes that all recordings start with the bell at stand at handstroke.  It will get terribly confused if you ring the bell up with a recording running or if you start a recording at stand at backstroke.  It won't break anything, you just won't get good results.
+Once your browser has connected to the Bell-Boy device, look at the messages at the bottom of the screen.  It will ask you to keep the bell down and at rest.  This is the first stage of calibration - the bell should be stable (not rocking and please don't touch the ropes).  When that message changes prompts you to raise the bell, that's exactly what you should do!  You might not see it if you are raising the bell but once the bell is high enough, the message will indicate that it is now taking calibration readings and will ask you to continue to raise the bell and set it normally.  About 20 seconds after the bell is set, the calibration messages should disappear and the Bell-Boy is ready to use.
 
-To calibrate, get the ringer (or yourself) ready and push the record control - there is no need to enter a file name, just click "Start recording".  If the screen counts up the number of samples received (see the status line) then ring about 10 or so full strokes.  Once you have done these, press the stop control on the browser screen.
+The Bell-Boy assumes that all recordings start with the bell at stand at handstroke.  It will get terribly confused if you ring the bell up with a recording running or if you start a recording at stand at backstroke.  It won't break anything, you just won't get good results.
 
-You might note that the white lines at the top of the display are going "off-the-scale".  That's fine for the moment as the system does not yet know how gravity is affecting the bell so is not compensating for it.  When you press stop the calibration will run automatically (and silently).  You will not need to do anything more.  You can test this by pressing the skip forward button, that will show the first stroke and the "off-scale" displays should look far more sensible. 
-
-There is no need for the calibration strokes to be particularly smooth or accurate and there is no need to rush in starting the calibration session or in stopping the recording once you have finished it.  Take your time.
-
-The calibration value will be retained for all future ringing sessions until the device is switched off or until the browser window is refreshed (refreshing the browser window works like a soft reset).  If you switch off the device or refresh the browser window and don't want to be bothered doing a calibration session again, you can reload the session by downloading the file generated when you first did it (if you recorded the calibration session without entering a filename in the record box it will be called Unnamed with the date and time of the original session appended).  To download this file, see the [downloading saved sessions](#downloading-saved-sessions) section below.
+The calibration value will be retained for all future ringing sessions until the device is switched off.
 
 ## Recording a session
 
-With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button. 
+With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button.
 
 You should see the status line at the bottom of the screen start counting.  If you see an error complaining about the bell not being at stand or moving, try again.  If the bell really is at stand and the device thinks it isn't let me know (it is possible that there are some very unusual bells out there with strange angles for standing the bell).
 
