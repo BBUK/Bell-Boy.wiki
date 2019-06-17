@@ -161,7 +161,6 @@ The battery can be charged via the micro USB port (both ports seem to work, but 
 The Bell-Boy is purposely designed not to be used whilst power is connected via USB.  When power is connected in this way, the Raspberry Pi is held in a halt state and won't boot.  So don't attempt to get a longer usage time out of the Bell-Boy by leaving it attached to a bell with power connected - it won't work!
 
 ## Updating the software on your Bell-Boy
-
-The software on the Bell-Boy can be updated.  All that's needed is a way to connect the Bell-Boy's SD card to a computer connected to the internet.  Download the latest version of the software from the update folder (![here](https://github.com/BBUK/Bell-Boy/tree/master/updates)  ), the file is called update.tar.gz  [Check this works] and put it onto the SD card.  Don't interfere with any of the other files you might see on the card.
+The software on the Bell-Boy can be updated.  All that's needed is a way to connect the Bell-Boy's SD card to a computer connected to the internet.  Download the latest version of the software from the update folder ([here](https://github.com/BBUK/Bell-Boy/tree/master/updates)  ), the file is called update.tar.gz  [***Check this works***] and put it onto the SD card.  Don't interfere with any of the other files you might see on the card.
 
 Plug the card into your Bell-Boy (ensuring it has a battery good for at least 10 minutes or so) and power it on.  After a few minutes the Bell-Boy will power off automatically.  Your software has been updated and you can now use it normally.
