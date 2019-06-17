@@ -1,7 +1,7 @@
 
 This page talks about making the PCB for the Bell-Boy (the board that pushes onto the Raspberry Pi).  Assembly of the Bell-Boy device itself (i.e. soldering on a header onto the Raspberry Pi and fitting everything into the case) is the subject of the other assembly page.  Whilst the device is still in its testing phase, I will be making quite a few Bell-Boy PCBs available for this final assembly.
 
-The overall idea for the Bell-Boy was that it could have been made by anyone with basic soldering skills.  That was indeed true for version 1 of the Bell-Boy.  Version 2 of the Bell-Boy is much smaller, uses surface mount components and, importantly the IMU chip is a 0.4mm LGA package IC which is not possible to solder using a hand-held soldering iron. 
+The overall idea for the Bell-Boy was that it could have been made by anyone with basic soldering skills.  That was indeed true for version 1 of the Bell-Boy.  Version 2 of the Bell-Boy is much smaller, uses surface mount components and, importantly the IMU chip is a 0.5mm QFN package IC which is not possible to solder using a hand-held soldering iron. 
 
 As a result, anyone that wants to made a Bell-Boy PCB will need rather advanced soldering skills.  If, however, someone produces a breakout for the IMU chip concerned, the ICM20689 (and is a reliable source of supply) I can redesign the PCB to use this breakout instead - and everything will then be capable of being hand soldered.
 
@@ -23,11 +23,36 @@ Here is the BOM for the Bell-Boy PCB.  Sorry about the non-sequential component 
 
 | Component name | Component type and package                                |
 | -------------- | --------------------------------------------------------- |
-| Content Cell   | Content Cell                                              |
-| Content Cell   | Content Cell                                              | 
+|      U1        | ATmega328P-AU - Package_QFP:LQFP-32_7x7mm_P0.8mm          |
+|      U2        | MAX40200 - Package_TO_SOT_SMD:SOT-23-5                    | 
+|      U3        | MCP73831-2-OT - Package_TO_SOT_SMD:SOT-23-5               | 
+|      U4        | MAX40200 - Package_TO_SOT_SMD:SOT-23-5                    |
+|      U5        | ICM-20689 Sensor_Motion:InvenSense_QFN-24_4x4mm_P0.5mm    |
+|      D1        | BAT54C - Package_TO_SOT_SMD:SOT-23                        |
+|      R1        | 82R - PackageSMD:R_1206_3216_Metric                       | 
+|      R2        | 10K - PackageSMD:R_1206_3216_Metric                       | 
+|      R3        | 4K7 - PackageSMD:R_1206_3216_Metric                       | 
+|      R4        | 10K - PackageSMD:R_1206_3216_Metric                       | 
+|      R5        | 10K - PackageSMD:R_1206_3216_Metric                       | 
+|      R6        | 10K - PackageSMD:R_1206_3216_Metric                       | 
+|      R7        | 100K - PackageSMD:R_1206_3216_Metric                      | 
+|      R8        | 10K - PackageSMD:R_1206_3216_Metric                       | 
+|      C1        | 100n - PackageSMD:R_1206_3216_Metric                      | 
+|      C2        | 100n - PackageSMD:R_1206_3216_Metric                      | 
+|      C3        | 100n - PackageSMD:R_1206_3216_Metric                      | 
+|      C4        | 4u7 - PackageSMD:R_1206_3216_Metric                       | 
+|      C5        | 4u7 - PackageSMD:R_1206_3216_Metric                       | 
+|      C6        | 4u7 - PackageSMD:R_1206_3216_Metric                       | 
+|      C7        | 10n - PackageSMD:R_1206_3216_Metric                       | 
+|      C9        | 470n - PackageSMD:R_1206_3216_Metric                      | 
+|      C10       | 100n - PackageSMD:R_1206_3216_Metric                      | 
+|      C14       | 2u2 - PackageSMD:R_1206_3216_Metric                       | 
+|      J4        | Conn_02x16_Odd_Even PinSocket_2.54mm:_Vertical_SMD        | 
+|      SW1       | Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx39-2LFS  |
+|      LED1      | 2 pin red/green 3mm                                       | 
 
 ### Soldering
-Although some of the components of the PCB are difficult to solder by hand, the 0.4mm LGA for the ICM20689 is impossible (I dare anyone to prove me wrong).  The only realistic way of soldering this component at home is using a hot plate or a reflow oven.  I didn't have either so I made this rather ghetto-looking hot plate.
+Although some of the components of the PCB are difficult to solder by hand, the 0.5mm QFN for the ICM20689 is impossible (I dare anyone to prove me wrong).  The only realistic way of soldering this component at home is using a hot plate or a reflow oven.  I didn't have either so I made this rather ghetto-looking hot plate.
 
 ![Hot Plate](https://github.com/BBUK/Bell-Boy/blob/master/images/hotplate.png)
 
