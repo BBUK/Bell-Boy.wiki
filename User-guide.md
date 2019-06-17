@@ -140,22 +140,22 @@ To open this pop-up, just press the settings control.  Let's look at the control
 
 ![Settings](https://github.com/BBUK/Bell-Boy/blob/master/images/Settings.png)
 
-### Deskside usage
+#### Deskside usage
 The top line enables you to use the Bell-Boy as a deskside playback device (i.e. not attached to a bell).  Normally the device expects to be attached to the bell and will put bottom-of-screen messages nagging you to hold the bell at rest and then to raise the bell (as if it was going through its initial calibration exercise).  Clicking the "Playback only" button switches off these messages and disables the ability to record sessions.  If you click it accidentally when the Bell-Boy is attached to a bell, you can just click it again to get back to normal "on-bell" mode.
 
-### Bell rise
+#### Bell rise
 Some ringers have a problem with letting the bell rise high enough, particularly at backstroke.  The target angles setting will put green lines on the display giving the ringer something to aim at.
 
-### Angles
+#### Angles
 The angles section here selects the range of bell angles to display on the screen.
 
-### Playback speed
+#### Playback speed
 The playback speed alters the speed of playback(!).
 
-### Scale
+#### Scale
 The scale control decides the full scale range of the main display.  200 works well enough but others may be better.  The number is acceleration in degrees per second per second.
 
-### Timings
+#### Timings
 To get the most easily interpretable display in the stave section, the Bell-Boy will need to know roughly how the band's timings are working.  There are three elements to the timings, the peal time (expressed as changes per minute or CPM), the number of bells and how much of an open handstroke there is at handstroke lead.  Once the number of bells and the CPM rate has been selected, the Bell-Boy then knows how much time there should be to each "beat" (i.e. how much a ringer should slow down or speed up when moving up or back) and sets the stave of the display so that the red lines closest to the centre white line represents one beat.
 
 ![Timings](https://github.com/BBUK/Bell-Boy/blob/master/images/Timings.png)  
@@ -168,13 +168,13 @@ The auto button is only an estimate and will not always get things perfectly cor
 
 If you are using the Bell-Boy to train a single ringer ringing alone, I find it best to set the number of bells at 6, the CPM to 31 and the open handstroke factor to 0.0.  You may prefer other settings and you can always adjust them after recording a session if you like.
 
-### Chime simulation
+#### Chime simulation
 
-### Demo
+#### Demo
 
 ![Demo](https://github.com/BBUK/Bell-Boy/blob/master/images/EyeCandy.png)
   
-### Diagnostics
+#### Diagnostics
 
 ![Diagnostics](https://github.com/BBUK/Bell-Boy/blob/master/images/Diagnostics.png)  
 
