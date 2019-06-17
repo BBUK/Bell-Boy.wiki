@@ -55,9 +55,7 @@ So I started working on the second version. Based on my experience about the bar
 
 ![V1V2](https://github.com/BBUK/Bell-Boy/blob/master/images/v1v2.png)
 
-An advantage of the smaller size was that I could design it to be magnetically mounted.  This makes fixing the Bell-Boy to a bell really easy.  It just clips on and off.  A disadvantage was that the Bell-Boy PCB needed to use surface mount components (including one that is impossible to solder by hand).  I had to build a hot plate for soldering!
-
-![Hot plate](https://github.com/BBUK/Bell-Boy/blob/master/images/hotplate.png)
+An advantage of the smaller size was that I could design it to be magnetically mounted.  This makes fixing the Bell-Boy to a bell really easy.  It just clips on and off.  A disadvantage was that the Bell-Boy PCB needed to use surface mount components (including one that is impossible to solder by hand).  I had to build a hot plate for soldering (see PCB assembly page for more details)!
 
 I designed the second version to fit into a commonly available Pi0 case but, alas, there was not enough room to both use the version of the Pi0 with the pre-installed header with a LiPo battery of a reasonable size.  A low profile pin header will need to be installed on a version of the Pi0 without a pre-installed header.
 
