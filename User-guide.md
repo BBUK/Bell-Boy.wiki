@@ -154,10 +154,14 @@ You can shutdown the Bell-Boy in two ways.  The first is by holding the power bu
 You should not power down the Bell-Boy by removing its batteries unless the other methods of powering down have not worked.  The software running on the Bell-Boy needs to be cleanly shut down and whilst removing the batteries might appear to be OK nine times out of ten, there is a possibility of corrupting the software on the devices SD card (resulting in a failure to start up and requiring a re image of the SD card or a replacement SD card).
 
 ## Power and battery
-Your Bell-Boy should only be powered with NiMH (nickel metal hydride) or NiCad (nickel cadmium) rechargeable batteries.  The higher voltage presented by non-rechargeable batteries could overstress or break certain components in the Bell-Boy.
+Your Bell-Boy has an internal LiPo battery, which is good for around 6 hours of use from a full charge.  It is important not to overdischarge LiPo batteries so the device will switch off if the battery level gets too low.
 
-The batteries should last at least 5 hours.  If the battery power gets too low, then the Bell-Boy will automatically power down.  If you have the web interface open then you will see "Low battery warning" appearing in the status bar, this is a five minute warning of an impending automatic shutdown.  
+The battery can be charged via the micro USB port (both ports seem to work, but best to use the official one which is the one closer to the side of the case).  You should use a standard 5V (no more than 5.2V) USB charger.  The charge current is set at around 250mA, so you can even charge the Bell-Boy using a computer USB port.  Once plugged in, the LED will go solid red, when the charge cycle is complete (about 4 hours from a drained battery), the LED will go solid green.  You can then unplug the power lead from the micro USB port.  Within a few seconds of unplugging, the LED will quickly flash red a few times and then go off (this indicates that the Bell-Boy is completely powered off).  
+
+The Bell-Boy is purposely designed not to be used whilst power is connected via USB.  When power is connected in this way, the Raspberry Pi is held in a halt state and won't boot.  So don't attempt to get a longer usage time out of the Bell-Boy by leaving it attached to a bell with power connected - it won't work!
 
 ## Updating the software on your Bell-Boy
 
-[To follow - I need to provide a way of easily updating the software on the Bell-Boy, perhaps by detecting a connection over an Ethernet cable and then downloading and executing an update script from here]
+The software on the Bell-Boy can be updated.  All that's needed is a way to connect the Bell-Boy's SD card to a computer connected to the internet.  Download the latest version of the software from the update folder (![here](https://github.com/BBUK/Bell-Boy/tree/master/updates)  ), the file is called update.tar.gz  [Check this works] and put it onto the SD card.  Don't interfere with any of the other files you might see on the card.
+
+Plug the card into your Bell-Boy (ensuring it has a battery good for at least 10 minutes or so) and power it on.  After a few minutes the Bell-Boy will power off automatically.  Your software has been updated and you can now use it normally.
