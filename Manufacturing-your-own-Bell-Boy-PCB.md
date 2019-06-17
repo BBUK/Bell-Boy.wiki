@@ -5,7 +5,7 @@ The overall idea for the Bell-Boy was that it could have been made by anyone wit
 
 As a result, anyone that wants to made a Bell-Boy PCB will need rather advanced soldering skills.  If, however, someone produces a breakout for the IMU chip concerned, the ICM20689 (and is a reliable source of supply) I can redesign the PCB to use this breakout instead - and everything will then be capable of being hand soldered.
 
-Whilst I did consider manufacturing and selling completed Bell-Boy PCBs myself, I am reasonably sure that I will not fit into the subassembly exemption for CE marking of electronic devices.  There is only one use for the completed PCB and so it will be treated as part for a single product rather than a subassembly for more general use.  Whilst I could CE mark the Bell-Boy, there could be quite some cost involved (especially as it is a Wifi transmitter.  This is not my expert field so please let me know if you know better.
+Whilst I did consider manufacturing and selling completed Bell-Boy PCBs myself, I am reasonably sure that I will not fit into the subassembly exemption for CE marking of electronic devices.  There is only one use for the completed PCB and so it will be treated as part for a single product rather than a subassembly for more general use.  Whilst I could CE mark the Bell-Boy, there could be quite some cost involved (especially as it is a Wifi transmitter).  This is not my expert field so please let me know if you know better.
 
 Ultimately I am caught between the proverbial rock and hard place.  The PCBs are difficult to solder up as they are (i.e. unless and until a breakout appears).  I am happy to make them, but can not lawfully do so unless I CE mark the Bell-Boy device as a whole.  I can't afford that!
 
