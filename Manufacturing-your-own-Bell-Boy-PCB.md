@@ -11,7 +11,7 @@ Ultimately I am caught between the proverbial rock and hard place.  The PCBs are
 
 Nonetheless, this page will give anyone enough information to make their own Bell-Boy PCB.
 
-###Gerbers and the PCB board
+### Gerbers and the PCB board
 The gerbers for the PCB manufacture are in the kicad/gerbers folder in this respository and there is a handy zip file with all the necessary files already zipped up to drop to your favourite PCB manufacturer. I have used [OSH Park](https://oshpark.com/) and [PCBWay](https://www.pcbway.com/) without problem.  Just register and drop the zip file into the site.  
 
 One thing to note, however, is that the pads for the header on the board go slightly outside the board outline.  This may trigger a warning from the PCB manufacturer.  If you get this warning, it is fine to tell them to manufacture as is.  By way of explanation for this apparent error, I looked at a few cases for the Bell-Boy and one I considered had rather tight clearances.
@@ -21,14 +21,45 @@ If you don't already have one, you will also need a solder stencil for the PCB (
 ###BOM
 Here is the BOM for the Bell-Boy PCB.  Sorry about the non-sequential component numbering:
 
-| Component name | Component type and package              |
-| -------------- | --------------------------------------- |
-| Content Cell   | Content Cell                            |
-| Content Cell   | Content Cell                            | 
+| Component name | Component type and package                                |
+| -------------- | --------------------------------------------------------- |
+| Content Cell   | Content Cell                                              |
+| Content Cell   | Content Cell                                              | 
 
-###Soldering
-Although some of the components of the PCB are difficult to solder by hand, the 0.4mm LGA for the ICM20689 is impossible (I dare anyone to prove me wrong).  The only realistic way of soldering this component at home is using a hot plate or a reflow oven.  I didn't have either so I made this rather ghetto hot plate.
+### Soldering
+Although some of the components of the PCB are difficult to solder by hand, the 0.4mm LGA for the ICM20689 is impossible (I dare anyone to prove me wrong).  The only realistic way of soldering this component at home is using a hot plate or a reflow oven.  I didn't have either so I made this rather ghetto-looking hot plate.
 
 ![Hot Plate](https://github.com/BBUK/Bell-Boy/blob/master/images/hotplate.png)
 
 What you are looking at is an unregulated hot plate available from Aliexpress for less than 10 dollars, a thermistor (under the hot plate) to measure temperature, an Arduino which has PID controller and LCD software installed and a zero crossing solid state relay.  All this is affixed to some leftover flooring.  The result is a regulated temperature hot plate that can do a full JEDEC soldering cycle (leaded or lead free) with a press of a button.
+
+Everyone has their own preferred process for surface mount soldering.  Don't let me dissuade you from yours but I have a particular two stage soldering process that I find works reliably with this PCB.  I use the stencil to spread solder paste onto the PCB in the usual way.  I then place all components other than the ATmega, the ICM20689 and the 2x16 header onto the board.  Remember that the through-hole LED and switch (on the other side of the board) are placed later (in separate process to the one described on this page). I then put the result onto the hot plate and take it through the standard JEDEC soldering cycle.
+
+After the cycle is complete, I inspect the board for any problems.  Some components may not have soldered properly or were improperly positioned (the smaller SOT-23-5 or -3 devices perhaps), these can be fixed in the next stage but to make it easier squirt a bit of quality flux over any relevant component's pads.
+
+There may also be solder shorts on the pads for the ATmega or for the ICM20689.  These shorts should be fixed now with a hand-held soldering iron.  Remember that if you are using a lead-free process you will need to be lead-free throughout (and vice versa).  I have a hand soldering iron that is always just used for lead-free assemblies.  When fixing the shorts, you must be careful not to take the solder from the pads, just correct the short, there *must* be enough solder to actually solder the component.  Take your time here, it is the most fiddly part of the task.
+
+Once you have fixed any shorts, place flux on the pads for the ATmega, the ICM20689 and the 2x16 header.  For the ATmega and the ICM20689, you might find it easier to put some flux on the board at the centre of where the component will go.  The stickiness of the flux will help stop the component slipping.
+
+You can then place the ATmega and the ICM20689.  There is a little circle on the board denoting pin 1.  Strangely the ATmega is harder to place than the IMU, this is because the IC slips of the pads pretty easily.  Place it and the ICM20689 accurately, for the latter you should be able to see an even amount of pad protruding on each of the four sides of the IC.  Use the finest tweezers for this task.
+
+Place the 2x16 header now.
+
+Put the PCB on the hot plate and take it through its cycle.  When the solder first melts, that is the time to correct any misplaced components from the first stage solder.  Once the board has reached full temperature, give the ICM20689 a tap, this will help make the joints underneath the IC.  Don't hit the thing hard so that it moves away from its pads just about the tiniest little rap on the top of the chip you can manage with your tweezers.  The IC may move slightly but should come back into position (because of the surface tension of the molten solder).
+
+Once the cycle is complete. Inspect the board.  The ICM20689 should be centred on its pads.  Next just gently run a fine-tipped hot soldering iron on each of the four edges of the ICM20689.  The idea is to just reflow the solder (whilst there is still flux around) to ensure that the IC is soldered correctly.  Just a second of heat per side should be enough and you should feel the iron bump a little on the pads.
+
+Clean off the flux residues and do a final inspection. 
+
+### Programming the ATmega
+The hard bit is over.  You now need to program the Arduino bootloader onto the ATmega.  I used [these] (https://www.arduino.cc/en/Tutorial/ArduinoToBreadboard) instructions - the Minimal Circuit (Eliminating the External Clock) section and just the part about loading the bootloader.  Here is what I use to program the bootloader.
+
+[image]
+
+Once the bootloader is programmed, the sketch that controls the power to the Pi needs to be installed.  This installation uses a standard FTDI header.  The device to be programmed is the "ATmega328 on a breadboard (8 MHz internal clock)" The sketch is in the arduino/bellboy folder.  Here is a photo showing the sketch being uploaded.
+
+[image]
+
+### Calibrating the ICM20689
+
+![Calibration](https://github.com/BBUK/Bell-Boy/blob/master/images/CalibrationDevice.png)
