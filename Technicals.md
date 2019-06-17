@@ -53,7 +53,7 @@ Although the first version produced usable results, for a number of reasons I wa
 
 So I started working on the second version. Based on my experience about the bar-clamp device, I decided to have the second version mount close to the gudgeon pins (the centripetal effects were not as great there).  This meant that the device had to be smaller and, because, I could not find a suitable case that could mount a LiPo battery in AA format, I had to use a "flat" LiPo and using one of those required the device to have built-in charging circuitry.  Here are v1 and v2 devices side by side.
 
-![V1V2](https://github.com/BBUK/Bell-Boy/blob/master/images/v1v2png)
+![V1V2](https://github.com/BBUK/Bell-Boy/blob/master/images/v1v2.png)
 
 An advantage of the smaller size was that I could design it to be magnetically mounted.  This makes fixing the Bell-Boy to a bell really easy.  It just clips on and off.  A disadvantage was that the Bell-Boy PCB needed to use surface mount components (including one that is impossible to solder by hand).  I had to build a hot plate for soldering!
 
