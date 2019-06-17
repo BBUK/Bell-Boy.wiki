@@ -18,7 +18,7 @@ One thing to note, however, is that the pads for the header on the board go slig
 
 If you don't already have one, you will also need a solder stencil for the PCB (see later) it is best to order this at the time of your PCB order (if using PCBWay).  Otherwise there are loads of manufacturers (eg [OSH Stencils](https://www.oshstencils.com/)).  Don't order the stencil with a frame, that's for use with a specialist solder spreader.
 
-###BOM
+### BOM
 Here is the BOM for the Bell-Boy PCB.  Sorry about the non-sequential component numbering:
 
 | Component name | Component type and package                                |
@@ -61,5 +61,7 @@ Once the bootloader is programmed, the sketch that controls the power to the Pi 
 [image]
 
 ### Calibrating the ICM20689
+
+[imu_tk](https://bitbucket.org/alberto_pretto/imu_tk).
 
 ![Calibration](https://github.com/BBUK/Bell-Boy/blob/master/images/CalibrationDevice.png)
