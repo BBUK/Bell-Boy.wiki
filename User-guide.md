@@ -31,8 +31,6 @@ The magnet can be placed on either side of the headstock (the software detects w
 
 Once affixed onto the headstock, power on the device (press the button on the top for 2-3 seconds until the LED lights) and you can then leave the bell chamber.
 
-![Stuck on the headstock](https://github.com/BBUK/Bell-Boy/blob/master/images/BBtaped.png)
-
 ## Connecting your computer
 Back in the ringing chamber, start up your computer or tablet.  Go to the wifi settings and connect to the Bell-Boy wifi network.  Accept any security warnings (the network does not have a passphrase associated with it so is completely open).
 
