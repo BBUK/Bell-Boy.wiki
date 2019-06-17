@@ -1,6 +1,8 @@
 
 This page talks about making the PCB for the Bell-Boy (the board that pushes onto the Raspberry Pi).  Assembly of the Bell-Boy device itself (i.e. soldering on a header onto the Raspberry Pi and fitting everything into the case) is the subject of the other assembly page.  Whilst the device is still in its testing phase, I will be making quite a few Bell-Boy PCBs available for this final assembly.
 
+![PCBs](https://github.com/BBUK/Bell-Boy/blob/master/images/PCB2.png)
+
 The overall idea for the Bell-Boy was that it could have been made by anyone with basic soldering skills.  That was indeed true for version 1 of the Bell-Boy.  Version 2 of the Bell-Boy is much smaller, uses surface mount components and, importantly the IMU chip is a 0.5mm QFN package IC which is not possible to solder using a hand-held soldering iron. 
 
 As a result, anyone that wants to made a Bell-Boy PCB will need rather advanced soldering skills.  If, however, someone produces a breakout for the IMU chip concerned, the ICM20689 (and is a reliable source of supply) I can redesign the PCB to use this breakout instead - and everything will then be capable of being hand soldered.
@@ -79,11 +81,11 @@ Clean off the flux residues and do a final inspection.
 ### Programming the ATmega
 The hard bit is over.  You now need to program the Arduino bootloader onto the ATmega.  I used [these] (https://www.arduino.cc/en/Tutorial/ArduinoToBreadboard) instructions - the Minimal Circuit (Eliminating the External Clock) section and just the part about loading the bootloader.  Here is what I use to program the bootloader.
 
-[image]
+![Bootloading](https://github.com/BBUK/Bell-Boy/blob/master/images/Bootloading.png)
 
 Once the bootloader is programmed, the sketch that controls the power to the Pi needs to be installed.  This installation uses a standard FTDI header.  The device to be programmed is the "ATmega328 on a breadboard (8 MHz internal clock)" The sketch is in the arduino/bellboy folder.  Here is a photo showing the sketch being uploaded.
 
-[image]
+![Programming](https://github.com/BBUK/Bell-Boy/blob/master/images/Programming.png)
 
 ### Calibrating the ICM20689
 
