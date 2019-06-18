@@ -58,7 +58,9 @@ The case needs to be prepared by:
 (b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hole should be made from the inner section of the case such that your drill or reamer is positioned as close to the (now vertical) long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
 (c) putting a sticker on top!
 
-Mount the completed PCB onto the Raspberry Pi.  Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom (do not overtighten) and then click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
+Mount the completed PCB onto the Raspberry Pi and there is one more soldering task to complete.  The Pi's RUN header needs to be connected to the Bell-Boy PCB.  The RUN header is the square pad hole closest to pin 39 of the Pi0's header.  The best way to make the connection this is to run a wire from the bottom of the Raspberry Pi using a stiff wire (I use a component off-cut) through the J1 hole on the Bell-Boy's PCB.  I then solder the wire on the Pi0 end (don't solder the Bell-Boy PCB end just yet). 
+
+Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom (do not overtighten).  Now all spacing is correct you can solder the J1 wire that you just soldered in at the Pi0 end.  The last thing to do is to click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
 
 This is what it should look like:
 
@@ -71,6 +73,8 @@ Put the SD card (after programming - see below) into the Pi and push and hold th
 After about 30 seconds, the green flash should become intermittent.  This means that the Pi has successfully booted and its wifi network is up. 
 
 To switch it off, you can do so by either using the web console or by pushing the power button for about two seconds until red flashing starts.  The Pi will then take a few minutes to shut down (shutdown is indicated by a sequence of rapid red flashes).
+
+After doing this you might like to go to the [First Use](https://github.com/BBUK/Bell-Boy/wiki/First-use-and-familiarisation) page.
 
 ## Preparing the SD card
 
