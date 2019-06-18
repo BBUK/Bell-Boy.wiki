@@ -168,7 +168,15 @@ If you are using the Bell-Boy to train a single ringer ringing alone, I find it 
 
 #### Chime simulation
 
+The Bell-Boy needs the vibration of a strike in order to signal that a strike has happened.  I am aware that some people might like to try the Bell-Boy with tied clappers.  If you want to do this, you can set the Bell-Boy to simulate chimes by setting a time (in milliseconds) after bottom dead centre to simulate a chime.  Where to set this is up to you (as it varies from bell to bell but 300ms is a common value - you can also use the time reported by the diagnostics display below.
+
+One thing I have not tried is to see if the Bell-Boy still works with muffled (or half-muffled) clappers.
+
 #### Demo
+
+This is just a bit of eye-candy really.  It can be switched on at any time (by clicking the "Start demo" button) including when the bell is being rung.  Its main purpose is to show how the device responds to movement.
+
+Note that the Bell-Boy has no absolute reference for yaw.  It will assume that the direction that the logo is pointing in (if the device is placed on a table with the LED visible and closest to the table) is "North" and all other yaw positions (i.e. moving the Bell-Boy in a circle without lifting it off the table) will be relative to that.
 
 ![Demo](https://github.com/BBUK/Bell-Boy/blob/master/images/EyeCandy.png)
   
