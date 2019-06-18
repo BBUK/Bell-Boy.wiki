@@ -113,9 +113,6 @@ Because ringers are used to feeling the handstroke check and handstroke pull as 
 
 The stroke timings, however, operate differently when stroke 2 is displayed the handstroke timing (with the "H") is measured from the start of handstroke pull to the end of backstroke check of stroke 2 and the backstroke timing (with the "B") is measured from the start of backstroke pull to the end of handstroke check of stroke 2 (even though the handstroke check of stroke 2 is not displayed).
 
-## Downloading files
-If the Bell-Boy is on and you are connected to its wifi network, you can download session recordings from Windows explorer (or using CIFS on Linux).  Just navigate to \\10.0.0.1\ and you will see a Bell Samples directory within which are the various recordings.  Note that some security protocols for network shares on Windows were recently deprecated so let me know if this does not work for you.  Also note that it is possible for anyone to delete recordings from here (this may be wanted or unwanted)! 
-
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow on the top part of the display and on the stave part as a narrower bar outlined in yellow.
 
@@ -140,6 +137,9 @@ Press the skip selection control again and it will change back to just having a 
 Note that you can also navigate by clicking the stave.  This behaves the same way as skip forward and skip back in that it observes the setting of the skip selection control to determine whether the main (white) or overlay (yellow) moves.  It is possible to navigate a session much more quickly this way.
 
 The general usage for this functionality is to load a session, push it onto the overlay, record or load another session and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
+
+## Downloading files
+If the Bell-Boy is on and you are connected to its wifi network, you can download session recordings from Windows explorer (or using CIFS on Linux).  Just navigate to \\10.0.0.1\ and you will see a Bell Samples directory within which are the various recordings.  Note that some security protocols for network shares on Windows were recently deprecated so let me know if this does not work for you.  Also note that it is possible for anyone to delete recordings from here (this may be wanted or unwanted)! 
 
 ## Settings
 To open this pop-up, just press the settings control.  Let's look at the controls.
