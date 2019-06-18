@@ -5,12 +5,14 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 # Contents
 * [Attaching the device to a bell](#attaching-the-device-to-a-bell)
 * [Connecting your computer](#connecting-your-computer)
+* [Accessing online help](#accessing-online-help)
 * [A calibration session](#a-calibration-session)
 * [Recording a session](#recording-a-session)
 * [Downloading saved sessions](#downloading-saved-sessions)
 * [Playback a session](#playback-a-session)
 * [Skipping through a session](#skipping-through-a-session)
 * [Comparing strokes](#comparing-strokes)
+* [Downloading files](#downloading-files)
 * [Settings](#settings)
 * [Shutdown](#shutdown)
 * [Power and battery](#power-and-battery)
@@ -43,6 +45,9 @@ Notes:
 (1) Wifi has limited range.  The Bell-Boy seems to work fine when separated from the bell chamber by about five metres or so.  I have not tried anything more than this.  Towers can, however, have much greater distances between ringer and bell so I would like some feedback as to range experienced by users.  If necessary, I can easily provide code and instructions to build a portable wifi repeater with a very sensitive receiver that can be mounted closer to the bell (the spider seems to be a good place for this...)
 
 (2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript, HTML5 and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript on your device's settings menu.
+
+## Accessing online help
+To get a help page containing the same information as on this page, just click the help icon.  To exit the page click the "door out" icon.
 
 ## A calibration session
 The Bell-Boy will need to be calibrated each time it is attached to a bell or powered off.  The calibration process is simply allowing the bell to rest in the down position for about 20 seconds and then raising the bell pretty much normally.  
@@ -107,6 +112,9 @@ Note that in order to present the most useful information there is an interactio
 Because ringers are used to feeling the handstroke check and handstroke pull as all part of the same thing (it is just a pull on the rope managing the rise of the bell and its subsequent falling), these are next to each other on the display. The possibly confusing bit is that when, say, stroke two of a session is being displayed (number "2" in the middle), the handstroke check on the leftmost side of the screen is the end of stroke 1 (remember the stroke starts at the start of handstroke pull).  Looked at another way the four main sections of the screen will show the handstroke check part of stroke 1 and the handstroke pull, backstroke check and backstroke pull sections of stroke 2.
 
 The stroke timings, however, operate differently when stroke 2 is displayed the handstroke timing (with the "H") is measured from the start of handstroke pull to the end of backstroke check of stroke 2 and the backstroke timing (with the "B") is measured from the start of backstroke pull to the end of handstroke check of stroke 2 (even though the handstroke check of stroke 2 is not displayed).
+
+## Downloading files
+If the Bell-Boy is on and you are connected to its wifi network, you can download session recordings from Windows explorer (or using CIFS on Linux).  Just navigate to \\10.0.0.1\ and you will see a Bell Samples directory within which are the various recordings.  Note that some security protocols for network shares on Windows were recently deprecated so let me know if this does not work for you.  Also note that it is possible for anyone to delete recordings from here (this may be wanted or unwanted)! 
 
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow on the top part of the display and on the stave part as a narrower bar outlined in yellow.
@@ -181,7 +189,16 @@ Note that the Bell-Boy has no absolute reference for yaw.  It will assume that t
 ![Demo](https://github.com/BBUK/Bell-Boy/blob/master/images/EyeCandy.png)
   
 #### Diagnostics
+The Bell-Boy can display some diagnostics (by clicking the "Diagnostics" button).  A ringing session should be loaded first.  The display shows (in the graph) the acceleration profile of the bell after gravity has been adjusted for).  I will update this section with some more information as to how to interpret this display at a later date.
 
+The handstroke and backstroke checkboxes enable one or both of the handstroke and backstrokes parts of the ringing session.
+
+The gravity adjustment number is what the Bell-Boy thinks the effect of gravity is on the bell.  It is expressed as acceleration in degrees per second squared at the point when the bell is at 90 degrees to the ground.  It is just an internal number and you don't need to think about it too much.
+
+The implied timings shows what would be applied by the "Auto" button if automatically calculating the peal time and open handstroke factor.
+
+The average strike angles row shows where the bell is when a strike was recorded.  They are normally around 60 degrees (backstroke chime) and 300 degrees (handstroke chime) but this varied by bell weight (and other things) if the two numbers don't add up to 360 then there might be some odd-struckness.  In a similar vein, the average strike times from BDC shows the time (in ms) from bottom dead centre when a strike is recorded.
+  
 ![Diagnostics](https://github.com/BBUK/Bell-Boy/blob/master/images/Diagnostics.png)  
 
 ## Shutdown
