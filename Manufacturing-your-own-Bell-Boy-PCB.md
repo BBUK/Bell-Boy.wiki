@@ -11,7 +11,7 @@ Whilst I did consider manufacturing and selling completed Bell-Boy PCBs myself, 
 
 Ultimately I am caught between the proverbial rock and hard place.  The PCBs are difficult to solder up as they are (i.e. unless and until a breakout appears).  I am happy to make them, but can not lawfully do so unless I CE mark the Bell-Boy device as a whole.  I can't afford that!
 
-Nonetheless, this page will give anyone enough information to make their own Bell-Boy PCB.
+Nonetheless, this page will give anyone enough information to make their own Bell-Boy PCB.  Note that this page gives instructions to make the PCB, solder the surface mount components and to calibrate the IMU.  The through-hole components are best installed as described on the [Assembly](https://github.com/BBUK/Bell-Boy/wiki/Assembly) page - this is because it is easier to solder on a header to the Pi0 if there are no through-hole components in the way. 
 
 ### Gerbers and the PCB board
 The gerbers for the PCB manufacture are in the kicad/gerbers folder in this respository and there is a handy zip file with all the necessary files already zipped up to drop to your favourite PCB manufacturer. I have used [OSH Park](https://oshpark.com/) and [PCBWay](https://www.pcbway.com/) without problem.  Just register and drop the zip file into the site.  
