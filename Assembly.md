@@ -22,7 +22,7 @@ Although these batteries are really common, they do have their dangers and they 
 
 ### Raspberry Pi header
 
-The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on.  If you don't have one of these, head over to the [PCB Assembly] page. 
+The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on.  If you don't have one of these, head over to the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page. 
 
 To allow the right level of space above the Bell-Boy PCB so that a battery can be fitted, we want the Bell-Boy PCB to be pretty much exactly 5mm from the Raspberry Pi board.  This requires either using the version of the Pi0 with the header installed and cutting down the header or putting your own pin header on a Pi0 bought without the header.  
 
