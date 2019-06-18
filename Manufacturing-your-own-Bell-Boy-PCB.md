@@ -89,6 +89,14 @@ Once the bootloader is programmed, the sketch that controls the power to the Pi 
 
 ### Calibrating the ICM20689
 
-[imu_tk](https://bitbucket.org/alberto_pretto/imu_tk).
+## Calibration
 
+The sensors on the IMU boards need to have corrections for both offset and gain.  These corrections differ from device to device.  Because we are looking to get really good accuracy from the Bell-Boy, we need to calibrate the Bell-Boy after assembling the PCB.
+
+Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs by placing them series of different positions.  The code to do the calibration is available [here] (along with build instructions both for imu_tk and ceres-solver on which it depends).  Ceres-solver only *just* compiles on the Raspberry Pi zero.  You can compile more easily on a faster Raspberry Pi but if you want to do the actual calibration itself on one of these Pis, you *MUST* not try to power these Pis with the Bell-Boy PCB - it has not been designed for this - you should use an external power supply (i.e. powering the Pi in the normal way).  You can still place the Bell-Boy PCB on the Pi's header but remove the battery first (there is no need to push the power button on the Bell-Boy PCB when powering the PI externally).  
+
+Note that when connected to the Pi: (a) be careful that the last 4 pins on each row of the Pi's header do not short against the switch on the Bell-Boy PCB; and (b) the Bell-Boy LED will probably keep doing a slow green flash (this is OK, just ignore it). 
+
+To make the calibration process a bit less boring, I made this up which is an Arduino (not visible) with a battery pack and a pan/tilt servo combo.  It automatically moves the Pi (with the Bell-Boy PCB attached) into different positions.
+ 
 ![Calibration](https://github.com/BBUK/Bell-Boy/blob/master/images/CalibrationDevice.png)
