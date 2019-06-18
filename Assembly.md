@@ -22,7 +22,7 @@ Although these batteries are really common, they do have their dangers and they 
 
 ### Raspberry Pi header
 
-The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on.  If you don't have one of these, head over to the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page. 
+The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on and properly calibrated.  If you don't have one of these, head over to the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page. 
 
 To allow the right level of space above the Bell-Boy PCB so that a battery can be fitted, we want the Bell-Boy PCB to be pretty much exactly 5mm from the Raspberry Pi board.  This requires either using the version of the Pi0 with the header installed and cutting down the header or putting your own pin header on a Pi0 bought without the header.  
 
@@ -89,12 +89,6 @@ Once that is complete then the next stage of configuration happens on the Pi its
     ./setupBB.sh
 
 You will see lots of text going up the screen whilst everything is being installed and configured.  The last step will be to install the icons and you will be asked to provide the password.  If you don't have the password just press enter (no icons will be installed).  The Pi will then automatically shut down if everything is OK.
-
-## Calibration
-
-The sensors on the IMU boards need to have corrections for both offset and gain.  These corrections differ from device to device.  Because we are looking to get really good accuracy from the Bell-Boy, we need to calibrate the Bell-Boy after assembling the PCB.
-
-Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs by placing them series of different positions.  The code to do the calibration is available in this repository (along with build instructions both for imu_tk and ceres-solver on which it depends).
 
 Note that the calibration it actually stored in a chip on the Bell-Boy PCB, so you won't lose the calibration if you replace the SD card. 
 
