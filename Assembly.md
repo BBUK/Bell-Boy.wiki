@@ -4,7 +4,7 @@
 
 The hardware comprises:
 
-(a) a Raspberry Pi Zero.  At the time of writing there are three versions of the Pi0.  Any of them can be used but the version with a header will need to have part of the header removed and the version without wifi will need an external wifi usb adapter (and suffers much poorer battery life as a result).  Best to use the one with wifi and without headers.  Cost around £5.
+(a) a Raspberry Pi Zero.  At the time of writing there are three versions of the Pi0.  Any of them can be used but the version with a header will need to have part of the header removed and the version without wifi will need an external wifi usb adapter (and suffers much poorer battery life as a result).  Best to use the one with wifi and without headers.  Cost around £9-13.
 
 (b) wifi.  The range of wifi is affected by the Pi0's placement (its antenna is really close to a large block of metal, the headstock, so this is understandable).  Signal reliability is much improved if an external USB wifi adapter with an antenna is attached to the receiving device (i.e. your laptop or computer). There are many of these on the market.  Total cost around £4.
 
@@ -12,7 +12,7 @@ The hardware comprises:
 
 (c) an SD card containing a configured Arch Linux install and the Bell Boy software.  It needs to be at least 4GB in size but it is difficult to get ones that small, so any size up to 64GB will be fine - make sure you get one from a seller that sells original cards from known good manufacturers - cost around £6.
 
-(d) the PCB. I have the bare boards manufactured by OSH-Park and PCBWay. The Kicad files and gerbers are in the github repository so you can make these too if you like.  This second version of the Bell-Boy is much smaller than the first and uses some really tiny surface mount components.  Soldering the bare boards up is, therefore, quite difficult to do (I had to make my own reflow plate!).  The good news is that I will be making assembled and calibrated boards available.  
+(d) the PCB. I have the bare boards manufactured by OSH-Park and PCBWay. The Kicad files and gerbers are in the github repository so you can make these too if you like.  This second version of the Bell-Boy is much smaller than the first and uses some really tiny surface mount components.  Soldering the bare boards up is, therefore, quite difficult to do (I had to make my own reflow plate!).  
 
 (e) a case.  These are pretty widely available for a low price (£3 (ish) plus shipping) from a number of sellers on eBay and AliExpress. 
 
@@ -20,29 +20,45 @@ The hardware comprises:
 Although these batteries are really common, they do have their dangers and they can cause a fire or explode is mistreated. 
  If you are to assemble your own Bell-Boy you will have to satisfy yourself that you are competent to handle them.  See [here](http://thedronegirl.com/2015/02/07/lipo-battery/) for some sage warnings.  The most important thing is not to crush, bend or puncture them and to never use them if they are puffed.  The Bell-Boy will deal with charging the battery (it has a charging circuit built in).  The peak charge current is around 250mA so ensure that your battery can cope with that (most batteries above 250mAh capacity will).  Battery cost around £6.  Bear in mind that capacity overstatement is rife amongst many LiPo battery sellers.  Just because something is marked 900mAh, don't expect that to be the case.
 
-The kit includes everything you need apart from the Raspberry Pi and a LiPo battery. 
-
-If you are buying the kit, the construction steps are:
-
 ### Raspberry Pi header
+
+The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on.  If you don't have one of these, head over to the [PCB Assembly] page. 
 
 To allow the right level of space above the Bell-Boy PCB so that a battery can be fitted, we want the Bell-Boy PCB to be pretty much exactly 5mm from the Raspberry Pi board.  This requires either using the version of the Pi0 with the header installed and cutting down the header or putting your own pin header on a Pi0 bought without the header.  
 
 If you are putting your own pin header on the Pi0, you can just solder it on if you like but that method is error-prone because if the header is slightly misaligned the Bell-Boy PCB might not fit or the resulting PCB stack might not fit into the case.
 
-The better way is to mount the header onto the Raspberry Pi, push the Bell-Boy PCB onto the Pi, use the spacers to ensure that the boards are properly separated and aligned and then solder the header onto the Raspberry Pi.  I even use the case to align things up properly.
+The better way is to mount the header onto the Raspberry Pi, push the Bell-Boy PCB onto the Pi, use the spacers and screws to ensure that the boards are properly separated and aligned and then solder the header onto the Raspberry Pi.  I even use the case to align things up properly.  See pic (this is not the way that the boards will be permanently placed, it is just this way for the soldering of the header.
 
-Note that the header supplied is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.  
+[image]
 
-### Solder the LiPo battery
+Once the stack is in place as per the above picture, I like to trim the surplus header off before soldering.  This is because there is otherwise a fair amount of metal to heat up and doing it that way makes it easier.
 
-Be really careful with these. I would only ever use one that has a protection circuit built in.  When soldering it to the Bell-Boy PCB solder one wire at a time and keep the free wire insulated (eg a bit of tape at the end) until you are ready to solder it in.  Affix the battery to the Bell-Boy PCB using foam double sided tape or another method you are comfortable is safe.  If there is enough space above the battery and the case put a foam spacer in (but don't crush the battery).
+[image]
+
+Note that the header supplied is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.  If you are using the method of cutting down the header on a Pi0 with the header pre-installed the last 4 pins on each row will need to be cut off completely.
+
+### Solder the remaining components
+
+The LED should be placed on the non-component side of the Bell-Boy PCB - the longest lead of the LED should go into the square hole.  Before soldering use a 7mm LED spacer to ensure that the LED is the correct height above the board.  After soldering ensure that the soldered legs of the LED do not touch the micro USB port. 
+
+The push button switch should be mounted on the non-component side of the Bell-Boy PCB.  It only goes one way.
+
+The final step is to solder the battery, this again is intended to be mounted on the non-component side of the PCB.  Be really careful with these. I would only ever use one that has a protection circuit built in.  When soldering it to the Bell-Boy PCB solder one wire at a time and keep the free wire insulated (eg a bit of tape at the end) until you are ready to solder it in.  Affix the battery to the Bell-Boy PCB using foam double sided tape or another method you are comfortable is safe.  If there is enough space above the battery and the case put a foam spacer in (but don't crush the battery).
 
 When fitting the battery, ensure that the screw holes in the corner of the board are free.
 
 ### Assemble it up
 
-If you unmounted the Bell-Boy PCB to solder the battery, remount it onto the Raspberry Pi.  Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom and then click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
+![case](https://github.com/BBUK/Bell-Boy/blob/master/images/case.png)
+
+The case needs to be prepared by:
+
+(a) affixing two 30mm washers in the base of the case.  To be sure they will stay in, I use some casting resin;
+(b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hold should be in the top of the case positioned as close to the long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
+(c) putting a sticker on top!
+
+Mount the completed PCB onto the Raspberry Pi.  Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom (do not overtighten) and then click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
 
 This is what it should look like:
 
@@ -50,15 +66,15 @@ This is what it should look like:
 
 ## Testing
 
-Put the SD card (after programming - see below) into the Pi and push and hold the power button down for around two seconds until the LED lights red, then release the button.   The device is now on.  If everything is working, the LED should flash a slow red only for about 5-6 seconds before starting a slow green flash.  The green flashing indicates that the Pi is booting and getting the Bell-Boy software ready.
+Put the SD card (after programming - see below) into the Pi and push and hold the power button down for around two seconds until the LED lights red, then release the button.   The device is now on.  If everything is working, the LED should do a regular slow red flash for about 5-6 seconds before starting a slow green flash.  The green flashing indicates that the Pi is booting and is getting the Bell-Boy software ready.
 
-After about a minute, the green flash should become intermittent.  This means that the Pi has successfully booted and its wifi network is up. 
+After about 30 seconds, the green flash should become intermittent.  This means that the Pi has successfully booted and its wifi network is up. 
 
 To switch it off, you can do so by either using the web console or by pushing the power button for about two seconds until red flashing starts.  The Pi will then take a few minutes to shut down (shutdown is indicated by a sequence of rapid red flashes).
 
 ## Preparing the SD card
 
-This section just covers the basics of the Bell-Boy software installation.  The code is open source and can be freely downloaded but the icons used by the browser interface, whilst free to be included in a website or a product, are licensed from a professional designer so can not be supplied directly.  There is a password protected file on this github that contains the images and I can let anyone who wants to use the software have the password. If you buy the pack from me (see below) the programmed SD card I will supply will have these icons on it. 
+This section just covers the basics of the Bell-Boy software installation.  The code is open source and can be freely downloaded but the icons used by the browser interface, whilst free to be included in a website or a product, are licensed from a professional designer so can not be supplied directly.  There is a password protected file on this github that contains the images and I can let anyone who wants to use the software have the password. I can happily supply pre-programmed SD cards (with the icons and the sticker for the case) if you wish. 
 
 The software that runs the Bell-Boy is installed in a Linux environment - one particular Linux distribution called Arch Linux is used.
 
@@ -78,7 +94,7 @@ You will see lots of text going up the screen whilst everything is being install
 
 The sensors on the IMU boards need to have corrections for both offset and gain.  These corrections differ from device to device.  Because we are looking to get really good accuracy from the Bell-Boy, we need to calibrate the Bell-Boy after assembling the PCB.
 
-Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs using a series of random positions.  The code to do the calibration is available in this repository (along with build instructions both for imu_tk and ceres-solver on which it depends).  I don't really recommend anyone trying this themselves as compiling the code and running it is a bit involved.  It will be better to get the PCB from me which has already been calibrated.
+Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs by placing them series of different positions.  The code to do the calibration is available in this repository (along with build instructions both for imu_tk and ceres-solver on which it depends).
 
 Note that the calibration it actually stored in a chip on the Bell-Boy PCB, so you won't lose the calibration if you replace the SD card. 
 
