@@ -55,7 +55,7 @@ When fitting the battery, ensure that the screw holes in the corner of the board
 The case needs to be prepared by:
 
 (a) affixing two 30mm washers in the base of the case.  To be sure they will stay in, I use some casting resin;
-(b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hold should be in the top of the case positioned as close to the long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
+(b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hole should be made from the inner section of the case such that your drill or reamer is positioned as close to the (now vertical) long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
 (c) putting a sticker on top!
 
 Mount the completed PCB onto the Raspberry Pi.  Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom (do not overtighten) and then click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
