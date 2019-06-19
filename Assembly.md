@@ -20,6 +20,8 @@ The hardware comprises:
 Although these batteries are really common, they do have their dangers and they can cause a fire or explode if mistreated. 
  If you are to assemble your own Bell-Boy you will have to satisfy yourself that you are competent to handle them.  See [here](http://thedronegirl.com/2015/02/07/lipo-battery/) for some sage warnings.  The most important thing is not to crush, bend or puncture them and to never use them if they are puffed.  The Bell-Boy will deal with charging the battery (it has a charging circuit built in).  The peak charge current is around 250mA so ensure that your battery can cope with that (most batteries above 250mAh capacity will).  Battery cost around £6.  Bear in mind that capacity overstatement is rife amongst many LiPo battery sellers.  Just because something is marked 900mAh, don't expect that to be the case.
 
+(g) some hardware.  Four M2x10mm pan head screws, one 7mm LED spacer and four 5mm PCB spacers.
+
 ### Raspberry Pi header
 
 The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on and properly calibrated.  If you don't have one of these, head over to the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page. 
@@ -35,6 +37,8 @@ There is a fair amount of metal to heat up when soldering the pins (especially i
 ![Completed Header](https://github.com/BBUK/Bell-Boy/blob/master/images/CompletedHeader.png)
 
 Note that the header is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.
+
+There is an alternative to soldering your own header on which I used for a some of my prototypes (it is much faster but trickier).  It involved purchasing the Pi0 with the header and cutting the header down to fit the PCB with a rotary cutting tool (such as a Dremel).  If you take this route you will need a 6mm LED spacer and four 6mm PCB spacers and four M2x12mm pan head screws (you may also need a washer as these screws are a little too long).  You need to cut the pins down so that the header on the Bell-Boy PCB sits flush with the plastic part of the header on the Pi0.  Cut the 8 pins furthest from the SD card (two rows of four pins) on the Pi0 header flush with the plastic.  You must also ensure that the LiPo battery you choose is no more than 8mm in height.    
 
 ### Solder the remaining components
 
