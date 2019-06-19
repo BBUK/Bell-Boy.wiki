@@ -4,49 +4,49 @@
 
 The hardware comprises:
 
-(a) a Raspberry Pi Zero.  At the time of writing there are three versions of the Pi0.  Any of them can be used but the version with a header will need to have part of the header removed and the version without wifi will need an external wifi usb adapter (and suffers much poorer battery life as a result).  Best to use the one with wifi and without headers.  Cost around £9-13.
+(a) a Raspberry Pi Zero.  At the time of writing there are three versions of the Pi0.  The version with the header installed will not enable everything to fit together with a reasonably sized battery.  The version without wifi will need an external wifi usb adapter (and suffers much poorer battery life as a result).  Best to use the one with wifi and without headers.  Cost around £9.
 
-(b) wifi.  The range of wifi is affected by the Pi0's placement (its antenna is really close to a large block of metal, the headstock, so this is understandable).  Signal reliability is much improved if an external USB wifi adapter with an antenna is attached to the receiving device (i.e. your laptop or computer). There are many of these on the market.  Total cost around £4.
+(b) wifi.  The range of wifi is affected by the Pi0's placement (its antenna is really close to a large block of metal, the headstock, so this is understandable).  Signal reliability is much improved if an external USB wifi adapter with an antenna is attached to the receiving device (i.e. your laptop or computer). There are many of these on the market I chose the one pictured below, which works well.  Total cost around £4.
 
 ![USB WiFi Stick](https://github.com/BBUK/Bell-Boy/blob/master/images/wifistick.png)
 
 (c) an SD card containing a configured Arch Linux install and the Bell Boy software.  It needs to be at least 4GB in size but it is difficult to get ones that small, so any size up to 64GB will be fine - make sure you get one from a seller that sells original cards from known good manufacturers - cost around £6.
 
-(d) the PCB. I have the bare boards manufactured by OSH-Park and PCBWay. The Kicad files and gerbers are in the github repository so you can make these too if you like.  This second version of the Bell-Boy is much smaller than the first and uses some really tiny surface mount components.  Soldering the bare boards up is, therefore, quite difficult to do (I had to make my own reflow plate!).  
+(d) the PCB. I have the bare boards manufactured by OSH-Park and PCBWay. The Kicad files and gerbers are in the github repository so you can make these too if you like.  This second version of the Bell-Boy is much smaller than the first and uses some really tiny surface mount components.  Soldering the bare boards up is, therefore, quite difficult to do (I had to make my own reflow plate!).  If you want to try making your own see the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page.
 
 (e) a case.  These are pretty widely available for a low price (£3 (ish) plus shipping) from a number of sellers on eBay and AliExpress. 
 
 (f) a LiPo rechargeable battery.  The device has been designed to work with two sizes of battery 803040 (8mm thick, 30mm wide and 40mm long) and 703040 (7mm thick, 30mm wide and 40mm long).  A 603048 battery just fits but is not recommended. 
-Although these batteries are really common, they do have their dangers and they can cause a fire or explode is mistreated. 
+Although these batteries are really common, they do have their dangers and they can cause a fire or explode if mistreated. 
  If you are to assemble your own Bell-Boy you will have to satisfy yourself that you are competent to handle them.  See [here](http://thedronegirl.com/2015/02/07/lipo-battery/) for some sage warnings.  The most important thing is not to crush, bend or puncture them and to never use them if they are puffed.  The Bell-Boy will deal with charging the battery (it has a charging circuit built in).  The peak charge current is around 250mA so ensure that your battery can cope with that (most batteries above 250mAh capacity will).  Battery cost around £6.  Bear in mind that capacity overstatement is rife amongst many LiPo battery sellers.  Just because something is marked 900mAh, don't expect that to be the case.
 
 ### Raspberry Pi header
 
 The rest of this page assumes that you have a Bell-Boy PCB with all the surface mount components soldered on and properly calibrated.  If you don't have one of these, head over to the [PCB Assembly](https://github.com/BBUK/Bell-Boy/wiki/Manufacturing-your-own-Bell-Boy-PCB) page. 
 
-To allow the right level of space above the Bell-Boy PCB so that a battery can be fitted, we want the Bell-Boy PCB to be pretty much exactly 5mm from the Raspberry Pi board.  This requires either using the version of the Pi0 with the header installed and cutting down the header or putting your own pin header on a Pi0 bought without the header.  
+To allow the right level of space above the Bell-Boy PCB so that a battery can be fitted, we want the Bell-Boy PCB to be pretty much exactly 5mm from the Raspberry Pi board.  This requires putting your own pin header on a headerless Pi0.  
 
-If you are putting your own pin header on the Pi0, you can just solder it on if you like but that method is error-prone because if the header is slightly misaligned the Bell-Boy PCB might not fit or the resulting PCB stack might not fit into the case.
+The best way to do this is to mount the header onto the Raspberry Pi, push the Bell-Boy PCB onto the Pi, use the spacers and screws to ensure that the boards are properly separated and aligned and then solder the header onto the Raspberry Pi.  See pic (this is not the way that the boards will be permanently placed, it is just this way for the soldering of the header).
 
-The better way is to mount the header onto the Raspberry Pi, push the Bell-Boy PCB onto the Pi, use the spacers and screws to ensure that the boards are properly separated and aligned and then solder the header onto the Raspberry Pi.  I even use the case to align things up properly.  See pic (this is not the way that the boards will be permanently placed, it is just this way for the soldering of the header.
+![PCB Header](https://github.com/BBUK/Bell-Boy/blob/master/images/PCBHeader.png)
 
-[image]
+There is a fair amount of metal to heat up when soldering the pins (especially if you are lead-free or for the power pins).  You might find it easier to unmount the Bell-Boy PCB once you have soldered a few connections (for stability).
 
-Once the stack is in place as per the above picture, I like to trim the surplus header off before soldering.  This is because there is otherwise a fair amount of metal to heat up and doing it that way makes it easier.
+![Completed Header](https://github.com/BBUK/Bell-Boy/blob/master/images/CompletedHeader.png)
 
-[image]
-
-Note that the header supplied is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.  If you are using the method of cutting down the header on a Pi0 with the header pre-installed the last 4 pins on each row will need to be cut off completely.
+Note that the header is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.
 
 ### Solder the remaining components
 
-The LED should be placed on the non-component side of the Bell-Boy PCB - the longest lead of the LED should go into the square hole.  Before soldering use a 7mm LED spacer to ensure that the LED is the correct height above the board.  After soldering ensure that the soldered legs of the LED do not touch the micro USB port. 
+The LED should be placed on the non-component side of the Bell-Boy PCB - the longest lead of the LED should go into the square hole.  Before soldering, use a 7mm LED spacer to ensure that the LED is the correct height above the board.  After soldering ensure that the soldered legs of the LED do not touch the micro USB port. 
 
 The push button switch should be mounted on the non-component side of the Bell-Boy PCB.  It only goes one way.
 
 The final step is to solder the battery, this again is intended to be mounted on the non-component side of the PCB.  Be really careful with these. I would only ever use one that has a protection circuit built in.  When soldering it to the Bell-Boy PCB solder one wire at a time and keep the free wire insulated (eg a bit of tape at the end) until you are ready to solder it in.  Affix the battery to the Bell-Boy PCB using foam double sided tape or another method you are comfortable is safe.  If there is enough space above the battery and the case put a foam spacer in (but don't crush the battery).
 
 When fitting the battery, ensure that the screw holes in the corner of the board are free.
+
+![Completed PCB](https://github.com/BBUK/Bell-Boy/blob/master/images/CompletedPCB.png)
 
 ### Assemble it up
 
@@ -58,7 +58,9 @@ The case needs to be prepared by:
 (b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hole should be made from the inner section of the case such that your drill or reamer is positioned as close to the (now vertical) long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
 (c) putting a sticker on top!
 
-Mount the completed PCB onto the Raspberry Pi and there is one more soldering task to complete.  The Pi's RUN header needs to be connected to the Bell-Boy PCB.  The RUN header is the square pad hole closest to pin 39 of the Pi0's header.  The best way to make the connection this is to run a wire from the bottom of the Raspberry Pi using a stiff wire (I use a component off-cut) through the J1 hole on the Bell-Boy's PCB.  I then solder the wire on the Pi0 end (don't solder the Bell-Boy PCB end just yet). 
+![LED Positioning](https://github.com/BBUK/Bell-Boy/blob/master/images/LEDPositioning.png)
+
+Mount the completed PCB onto the Raspberry Pi and there is one more soldering task to complete.  The Pi's RUN pin needs to be connected to the Bell-Boy PCB.  The RUN pin is the square pad hole closest to pin 39 of the Pi0's header.  The best way to make the connection this is to run a wire from the bottom of the Raspberry Pi using a stiff wire (I use a component off-cut) through the J1 hole on the Bell-Boy's PCB.  I then solder the wire on the Pi0 end (don't solder the Bell-Boy PCB end just yet). 
 
 Put the spacers between the two boards and the screws from the top of the Bell-Boy PCB.  Screw the stack into the case bottom (do not overtighten).  Now all spacing is correct you can solder the J1 wire that you just soldered in at the Pi0 end.  The last thing to do is to click on the case top (ensuring the LED pops through the hole in the top of the case as you are so doing.)
 
