@@ -8,7 +8,7 @@ Note that the functionality of the Bell-Boy is under rapid further development a
 * [Accessing online help](#accessing-online-help)
 * [A calibration session](#a-calibration-session)
 * [Recording a session](#recording-a-session)
-* [Downloading saved sessions](#downloading-saved-sessions)
+* [Loading saved sessions](#loading-saved-sessions)
 * [Playback a session](#playback-a-session)
 * [Skipping through a session](#skipping-through-a-session)
 * [Comparing strokes](#comparing-strokes)
@@ -44,22 +44,23 @@ Notes:
 
 (1) Wifi has limited range.  The Bell-Boy seems to work fine when separated from the bell chamber by about five metres or so.  I have not tried anything more than this.  Towers can, however, have much greater distances between ringer and bell so I would like some feedback as to range experienced by users.  If necessary, I can easily provide code and instructions to build a portable wifi repeater with a very sensitive receiver that can be mounted closer to the bell (the spider seems to be a good place for this...)
 
-(2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript, HTML5 and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript on your device's settings menu.
+(2) You will need a computer/tablet with a browser that is newer than (about) 2012 (it does not matter how old the computer or tablet is as long as it has or has been updated to broswer version released after this date).  The crucial elements are that the browser should support Javascript, HTML5 and websockets.   All mainstream browsers will do so but I know that there are some modern speciality browsers that won't.  The software running on the Bell-Boy device has been extensively tested on Chrome, Chromium, Firefox, Edge and the last version of Internet Explorer. If the page does not appear in full, it is possible that your computer may have Javascript disabled (quite common on some work tablets and many mobile phones).  See if you can try to enable Javascript in your device's settings menu.
+
+(3) Some tablets scale the image to fit the display in a way that software does not understand.  If you see the display not looking aligned to the left and right, just tap the settings icon (the pink cog at the bottom of the screen) and that should reset things.
 
 ## Accessing online help
 To get a help page containing the same information as on this page, just click the help icon.  To exit the page click the "door out" icon.
 
 ## A calibration session
-The Bell-Boy will need to be calibrated each time it is attached to a bell or powered off.  The calibration process is simply allowing the bell to rest in the down position for about 20 seconds and then raising the bell pretty much normally.  
+The Bell-Boy will need to be calibrated each time it is attached to a bell or fully powered off.  The calibration process is simply allowing the bell to rest in the down position for about 20 seconds and then raising the bell pretty much normally.  
 
-Once your browser has connected to the Bell-Boy device, look at the messages at the bottom of the screen.  It will ask you to keep the bell down and at rest.  This is the first stage of calibration - the bell should be stable (not rocking and please don't touch the ropes).  When that message changes prompts you to raise the bell, that's exactly what you should do!  You might not see it if you are raising the bell but once the bell is high enough, the message will indicate that it is now taking calibration readings and will ask you to continue to raise the bell and set it normally.  About 20 seconds after the bell is set, the calibration messages should disappear and the Bell-Boy is ready to use.
+Once your browser has connected to the Bell-Boy device, look at the messages at the bottom of the screen.  It will ask you to keep the bell down and at rest.  This is the first stage of calibration - the bell should be stable (not rocking and please don't touch the ropes).  When that message changes prompts you to raise the bell, that's exactly what you should do!  You might not see it if you are raising the bell but once the bell is high enough, the message will change to indicate that it is now taking calibration readings and will ask you to continue to raise the bell and set it normally.  About 20 seconds after the bell is set, the calibration messages should disappear and the Bell-Boy is ready to use.
+
+The calibration values will be retained for all future ringing sessions until the device is fully powered off.
 
 The Bell-Boy assumes that all recordings start with the bell at stand at handstroke.  It will get terribly confused if you ring the bell up with a recording running or if you start a recording at stand at backstroke.  It won't break anything, you just won't get good results.
 
-The calibration value will be retained for all future ringing sessions until the device is switched off.
-
 ## Recording a session
-
 With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button.
 
 You should see the status line at the bottom of the screen start counting.  If you see an error complaining about the bell not being at stand or moving, try again.  If the bell really is at stand and the device thinks it isn't let me know (it is possible that there are some very unusual bells out there with strange angles for standing the bell).
@@ -79,7 +80,7 @@ Notes:
 (2) There are some forbidden characters for filenames and if you try to start a recording with any of these characters a warning will appear.  
 (3) I commonly use date, bell number, ringer and method for filename so it will be something like "2202-1-Peter-BobDoubles" but you can use anything you like.  There will be a lot of recordings on the device so some consistency might be useful.
 
-## Downloading saved sessions
+## Loading saved sessions
 Every session you record will be saved.  It will either be saved using the file name you give when starting the recording or (if no file name was provided) it will be given a "unnamed" filename with the date and time appended.
 
 To download a previously recorded session, press the cloud download button, select it from the pop up box that appears and then press open.
@@ -91,7 +92,7 @@ The status bar at the bottom of the screen will start counting the samples that 
 Note that downloaded sessions will have calibration applied to them automatically after they have been downloaded.
 
 Note:
-It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.  To do this go to (say) windows explorer and type \\\\10.0.0.1\ in the location bar.  You should then see the relevant folder with the bell recordings in it.  If you are asked to enter a user name, type "root" and that should do the trick.
+It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.  To do this go to (say) windows explorer and type \\\\10.0.0.1\ in the location bar.  You should then see the relevant folder with the bell recordings in it.  If you are asked to enter a user name, type "root" and that should do the trick.  See the [Downloading files](#downloading-files) section for more details.
 
 ## Playback a session
 With a session loaded it can be played back.  Just press the play control.  You can pause the session during playback by pressing the pause control.  Press the pause control again to resume playback.
@@ -107,11 +108,13 @@ With a session loaded, press/click either of the skip forward or skip back butto
 
 The number in the middle of the main part of the display is the stroke number (one being the first stroke in the session).  The "H" and "B" numbers beneath this are the timings for the handstroke and backstroke halves of the stroke.
 
-Note that in order to present the most useful information there is an interaction with the pull strength parts of the display and the stroke timings which may at first appear illogical.  I have defined each stroke as starting when the bell starts falling at handstroke.  The first stroke of any session, therefore, will have nothing in the handstroke check section of the display (the bell starts at stand).  Each stroke has four components which are (in order) handstroke pull, backstroke check, backstroke pull and handstroke check.
+The stave section of the display shows a number of half and full strokes.  Each bar contains four pieces of information.  The overall height of the bar is [...]
+
+Note that in order to present the most useful information there is an interaction with the pull strength parts of the display and the stroke timings.  I have defined each stroke as starting when the bell starts falling at handstroke.  The first stroke of any session, therefore, will have nothing in the handstroke check section of the display (the bell starts at stand).  Each stroke has four components which are (in order) handstroke pull, backstroke check, backstroke pull and handstroke check.
 
 Because ringers are used to feeling the handstroke check and handstroke pull as all part of the same thing (it is just a pull on the rope managing the rise of the bell and its subsequent falling), these are next to each other on the display. The possibly confusing bit is that when, say, stroke two of a session is being displayed (number "2" in the middle), the handstroke check on the leftmost side of the screen is the end of stroke 1 (remember the stroke starts at the start of handstroke pull).  Looked at another way the four main sections of the screen will show the handstroke check part of stroke 1 and the handstroke pull, backstroke check and backstroke pull sections of stroke 2.
 
-The stroke timings, however, operate differently when stroke 2 is displayed the handstroke timing (with the "H") is measured from the start of handstroke pull to the end of backstroke check of stroke 2 and the backstroke timing (with the "B") is measured from the start of backstroke pull to the end of handstroke check of stroke 2 (even though the handstroke check of stroke 2 is not displayed).
+The stroke timings, are shown with respect to the immediately preceding pull.  So the bar for, say, the handstroke part of stroke 30 shows the pull strength for the preceding pull at handstroke and the timings for the next chime.
 
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow on the top part of the display and on the stave part as a narrower bar outlined in yellow.
@@ -139,7 +142,7 @@ Note that you can also navigate by clicking the stave.  This behaves the same wa
 The general usage for this functionality is to load a session, push it onto the overlay, record or load another session and then compare the two stroke by stroke by first arranging the two sessions so that the relevant method starts are aligned (it might be stroke 6 for one session and stroke 8 for the other - it just depends on when the method start is called).
 
 ## Downloading files
-If the Bell-Boy is on and you are connected to its wifi network, you can download session recordings from Windows explorer (or using CIFS on Linux).  Just navigate to \\10.0.0.1\ and you will see a Bell Samples directory within which are the various recordings.  Note that some security protocols for network shares on Windows were recently deprecated so let me know if this does not work for you.  Also note that it is possible for anyone to delete recordings from here (this may be wanted or unwanted)! 
+If the Bell-Boy is on and you are connected to its wifi network, you can download session recordings from Windows explorer (or using CIFS on Linux).  Just navigate to \\\\10.0.0.1\ and you will see a Bell Samples directory within which are the various recordings.  If you are asked to enter a user name, type "root" and that should do the trick.  Note that some security protocols for network shares on Windows were recently deprecated so let me know if this does not work for you.  Also note that it is possible for anyone to delete recordings from here (this may be wanted or unwanted)! 
 
 ## Settings
 To open this pop-up, just press the settings control.  Let's look at the controls.
