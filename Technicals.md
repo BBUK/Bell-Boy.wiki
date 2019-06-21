@@ -106,6 +106,15 @@ I thought that the result of the two calibration elements to be really good - dr
 
 The final main improvement between the first and second versions of the software is that Savitzky-Golay filters are used for smoothing.
 
+### Chime detection
+The increased resolution and better smoothing has enabled me to implement a chime detection algorithm.  Whilst anyone who looked at an acceleration plot like the one pictured above can easily see when the bell's acceleration jumps due to a strike, getting a machine to do the same thing accurately and reliably needed some experimentation.  
+
+Without any analysis, I reasoned that some bells may be "bumpier" during normal running than others (eg those on plain bearings rather than roller bearings) so a simple amplitude detection method probably would not work.  The method I chose was to measure the baseline rate of change of acceleration (I don't know the official name for this, it is the derivative of acceleration, let's call it "jolt" for the sake of convenience) when the bell is between chimes (around the 100 to 260 degree mark) and reports a strike when the instantaneous jolt is more than 1.7x the baseline jolt.
+
+The resulting algorithm seems to be perfectly reliable.  Have a look at the dingdong() function in the grabber.c file (although there is additional code in there which does things like fake strikes that are not detected and also puts manual strikes in for usage with tied clappers).  Although I an not absolutely sure that a strike is reported by this system exactly when it is perceived by the ear, because the main thing we are concerned about is the timing between strikes, that timing should nonetheless be accurate(ish).  I estimate that the system will accurately report the timing between strikes within 10ms of what it actually is.
+
+Note one thing, the system takes a little while to settle down when first detecting chimes.  The first two blows might be slightly off.
+
 ### Power
 The Pi had to be battery powered and the user needed to have a way of switching the device on and off.  Even though power-off SD card corruption seems to be much rarer now than with the first Pi and kernel, I still don't like just removing power from the Pi and would rather have a controlled shutdown followed by a power-off.
 
