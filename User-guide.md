@@ -61,7 +61,7 @@ The calibration values will be retained for all future ringing sessions until th
 The Bell-Boy assumes that all recordings start with the bell at stand at handstroke.  It will get terribly confused if you ring the bell up with a recording running or if you start a recording at stand at backstroke.  It won't break anything, you just won't get good results.
 
 ## Recording a session
-With the bell at stand, press/click the record control.  Type an appropriate filename in the box that appears and then click the "Start Recording" button.
+With the bell at stand, press/click the record icon.  Type an appropriate filename in the box that appears and then click the "Start Recording" button.
 
 You should see the status line at the bottom of the screen start counting.  If you see an error complaining about the bell not being at stand or moving, try again.  If the bell really is at stand and the device thinks it isn't let me know (it is possible that there are some very unusual bells out there with strange angles for standing the bell).
 
@@ -89,10 +89,9 @@ To download a previously recorded session, press the cloud download button, sele
 
 The status bar at the bottom of the screen will start counting the samples that it has loaded and when it has stopped the number of full strokes found will be displayed (much as for a recorded session).
 
-Note that downloaded sessions will have calibration applied to them automatically after they have been downloaded.
-
-Note:
-It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.  To do this go to (say) windows explorer and type \\\\10.0.0.1\ in the location bar.  You should then see the relevant folder with the bell recordings in it.  If you are asked to enter a user name, type "root" and that should do the trick.  See the [Downloading files](#downloading-files) section for more details.
+Notes:
+(1) Downloaded sessions will have calibration applied to them (as per when they were recorded) automatically after they have been downloaded.
+(2) It is possible to delete the recorded sessions or to upload sessions recorded on another Bell-Boy but this can not be done through the web interface and is instead done over "Windows Explorer" or another file browser with equivalent CIFS functionality.  To do this go to (say) windows explorer and type \\\\10.0.0.1\ in the location bar.  You should then see the relevant folder with the bell recordings in it.  If you are asked to enter a user name, type "root" and that should do the trick.  See the [Downloading files](#downloading-files) section for more details.
 
 ## Playback a session
 With a session loaded it can be played back.  Just press the play control.  You can pause the session during playback by pressing the pause control.  Press the pause control again to resume playback.
@@ -114,7 +113,7 @@ Note that in order to present the most useful information there is an interactio
 
 Because ringers are used to feeling the handstroke check and handstroke pull as all part of the same thing (it is just a pull on the rope managing the rise of the bell and its subsequent falling), these are next to each other on the display. The possibly confusing bit is that when, say, stroke two of a session is being displayed (number "2" in the middle), the handstroke check on the leftmost side of the screen is the end of stroke 1 (remember the stroke starts at the start of handstroke pull).  Looked at another way the four main sections of the screen will show the handstroke check part of stroke 1 and the handstroke pull, backstroke check and backstroke pull sections of stroke 2.
 
-The stroke timings on teh stave section, are shown with respect to the immediately preceding pull.  So the bar for, say, the handstroke part of stroke 30 shows the pull strength for the preceding pull at handstroke and the timings for the chime following that pull.
+The stroke timings on the stave section, are shown with respect to the immediately preceding pull.  So the bar for, say, the handstroke part of stroke 30 shows the pull strength for the preceding pull at handstroke and the timings for the chime following that pull.
 
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow on the top part of the display and on the stave part as a narrower bar outlined in yellow.
