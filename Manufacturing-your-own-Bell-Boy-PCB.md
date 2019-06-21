@@ -87,6 +87,8 @@ Once the bootloader is programmed, the sketch that controls the power to the Pi 
 
 ![Programming](https://github.com/BBUK/Bell-Boy/blob/master/images/Programming.png)
 
+Don't try to program the ATmega with a battery installed or with the PCB mounted on a Pi - there is potential for a power rail conflict as the ATmega is powered from the FTDI header!
+
 ### Calibrating the ICM20689
 
 The sensors on the IMU boards need to have corrections for both offset and gain.  These corrections differ from device to device.  Because we are looking to get really good accuracy from the Bell-Boy, we need to calibrate the Bell-Boy after assembling the PCB.
