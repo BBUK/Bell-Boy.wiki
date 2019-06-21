@@ -78,9 +78,17 @@ The resulting front end is some pretty simple HTML and a pretty big chunk of Jav
 
 The data that is pulled from the device is either live data (data as the bell is being rung) or a previously recorded sample (downloaded to the device).  The format of the data is as follows:
 
-`A:xxxx.x,R:xxxx.x,C:xxxx.x`
+`A:xxxx.x,R:xxxx.x,C:xxxx.x, D:X, V:XXXXXX # comment`
 
-A= angle, R=angular rate and C=angular acceleration (all in degrees and seconds)
+A= angle, R=angular rate and C=angular acceleration (all in degrees and seconds). The D and V figures are data and values for interesting parts of the swing, so:
+
+D=1 is a detected or manual handstroke chime, the value is the time in seconds since the last chime.
+D=2 is a detected or manual backstroke chime, the value is the time in seconds since the last chime.
+D=3 is a faked handstroke chime, the value is the time in seconds since the last chime.
+D=4 is a faked backstroke chime, the value is the time in seconds since the last chime.
+D=7 is a direction change for the bell, the value is the current method length (in 0.008ms multiples).
+D=8 reports when the bell has hit bottom dead centre, the value is the difference between the expected angle at BDC and the actual angle.
+D=9 is used in the first few lines of any file to give some basic details of the systems settings when the file was recorded, the comments explain what is what.
 
 I internally measure angle by having zero degrees as the bell at balance at handstroke and 360 degrees as the bell at balance at backstroke. Thus the entire range of the bell is about -10 to +370 degrees.
 
