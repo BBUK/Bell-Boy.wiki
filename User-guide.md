@@ -214,12 +214,10 @@ During sleep mode the LED will flash red once every 8 seconds or so.  If you wan
 
 Sleep mode will also be cancelled if the device is plugged in to charge.  It will then go into a normal charge cycle. 
 
+Sleep mode uses about 10% of the remaining battery life every 5 hours.[TBC]
+
 ## Shutdown
 You can shutdown the Bell-Boy in two ways.  The first is by holding the power button on the front of the device down for five or six seconds (and the device should then shutdown within the next 30 seconds).  The second is to select the power control in the web interface and then press OK in the resulting pop-up.
-
-You should not power down the Bell-Boy by removing its batteries unless the other methods of powering down have not worked.  The software running on the Bell-Boy needs to be cleanly shut down and whilst removing the batteries might appear to be OK nine times out of ten, there is a possibility of corrupting the software on the devices SD card (resulting in a failure to start up and requiring a re image of the SD card or a replacement SD card).
-
-Sleep mode uses about 10% of the remaining battery life every 5 hours.[TBC]
 
 ## Power and battery
 Your Bell-Boy has an internal LiPo battery, which is good for around 6 hours of powered on use from a full charge (you will get much more if you send the device to sleep).  It is important not to overdischarge LiPo batteries so the device will switch off if the battery level gets too low.
