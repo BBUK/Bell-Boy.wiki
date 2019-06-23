@@ -214,7 +214,7 @@ During sleep mode the LED will flash red once every 8 seconds or so.  If you wan
 
 Sleep mode will also be cancelled if the device is plugged in to charge.  It will then go into a normal charge cycle. 
 
-Sleep mode uses about 10% of the remaining battery life every 5 hours.[TBC]
+Sleep mode uses about 10% of the remaining battery life every 8 hours or so (depending on battery capacity).
 
 ## Shutdown
 You can shutdown the Bell-Boy in two ways.  The first is by holding the power button on the front of the device down for two or three seconds until the LED flashes (and the device should then shutdown within the next 30 seconds).  The second is to select the power control in the web interface and then press OK in the resulting pop-up.
