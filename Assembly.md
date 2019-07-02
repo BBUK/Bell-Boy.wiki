@@ -20,7 +20,9 @@ The hardware comprises:
 Although these batteries are really common, they do have their dangers and they can cause a fire or explode if mistreated. 
  If you are to assemble your own Bell-Boy you will have to satisfy yourself that you are competent to handle them.  See [here](http://thedronegirl.com/2015/02/07/lipo-battery/) for some sage warnings.  The most important thing is not to crush, bend or puncture them and to never use them if they are puffed.  The Bell-Boy will deal with charging the battery (it has a charging circuit built in).  The peak charge current is around 250mA so ensure that your battery can cope with that (most batteries above 250mAh capacity will).  Battery cost around £6.  Bear in mind that capacity overstatement is rife amongst many LiPo battery sellers.  Just because something is marked 900mAh, don't expect that to be the case.
 
-(g) some hardware.  Four M2x10mm pan head screws, one 7mm LED spacer and four 5mm PCB spacers.
+(g) some hardware.  Four M2x10mm pan head screws, one 7mm LED spacer, a 30mm diameter and four 5mm PCB spacers.
+
+(h) a magnet.  This is intended to affix the Bell-Boy to the headstock.  I used a 10mm height neodymium disc magnet with a 30mm diameter.  The Bell-Boy case has two washers in its base used to attract the magnet.  If your headstock is iron or steel, then the magnet can be attached to the headstock and the Bell-Boy just clipped on before a recording session.  The magnet needs to have a rough material attached to stop it twisting on the headstock or on the Bell-Boy.  I used some sticky floor tape (of the type used to make steps less slippy) but you could easily use sandpaper cut to size.  If you want to use the device on a wooden headstock, the magnet is still needed but I would use the type with a countersunk hole and either screw the magnet onto the headstock or stick it on with hot melt glue.  If you can't find a 10mm height magnet, two 5mm ones (widely available) stuck together are fine.
 
 ### Raspberry Pi header
 
@@ -58,7 +60,7 @@ When fitting the battery, ensure that the screw holes in the corner of the board
 
 The case needs to be prepared by:
 
-(a) affixing two 30mm washers in the base of the case.  To be sure they will stay in, I use some casting resin;
+(a) affixing two 30mm washers in the base of the case.  These are what the magnet is attracted to.  To be sure they will stay in, I use some casting resin;
 (b) making a 3mm hole for the LED to poke through the top of the case (I use the micro USB cut out on the top half of the case as a guide - the hole should be made from the inner section of the case such that your drill or reamer is positioned as close to the (now vertical) long side of the case as possible and horizontally positioned just off the centre of the USB cut out (towards the short side of the case); and
 (c) putting a sticker on top!
 
@@ -101,6 +103,9 @@ Once that is complete then the next stage of configuration happens on the Pi its
 You will see lots of text going up the screen whilst everything is being installed and configured.  The last step will be to install the icons and you will be asked to provide the password.  If you don't have the password just press enter (no icons will be installed).  The Pi will then automatically shut down if everything is OK.
 
 Note that the calibration it actually stored in a chip on the Bell-Boy PCB, so you won't lose the calibration if you replace the SD card. 
+
+## Magnets
+Be careful with neodymium magnets, they are very strong and can snap together suddenly pinching skin or anything left between them.  They are also quite brittle so when snapping together they can break with pieces flying everywhere.
 
 ### Licence
 Licensed under the TAPR Open Hardware License (www.tapr.org/OHL)
