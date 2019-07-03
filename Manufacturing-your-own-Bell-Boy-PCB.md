@@ -68,7 +68,7 @@ There may also be solder shorts on the pads for the ATmega or for the ICM20689. 
 
 Once you have fixed any shorts, place flux on the pads for the ATmega, the ICM20689 and the 2x16 header.  For the ATmega and the ICM20689, you might find it easier to put some flux on the board at the centre of where the component will go.  The stickiness of the flux will help stop the component slipping.
 
-You can then place the ATmega and the ICM20689.  There is a little circle on the board denoting pin 1.  Strangely the ATmega is harder to place than the IMU, this is because the IC slips of the pads pretty easily.  Place it and the ICM20689 accurately, for the latter you should be able to see an even amount of pad protruding on each of the four sides of the IC.  Use the finest tweezers for this task.
+You can then place the ATmega and the ICM20689.  There is a little circle on the board denoting pin 1.  Strangely the ATmega is harder to place than the IMU, this is because the IC slips off the pads pretty easily.  Place it and the ICM20689 accurately, for the latter you should be able to see an even amount of pad protruding on each of the four sides of the IC.  Use the finest tweezers for this task.
 
 Place the 2x16 header now.
 
