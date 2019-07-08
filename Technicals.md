@@ -29,7 +29,7 @@ The difficulty is that to work out what angle the bell is at the accelerometers 
 
 I did know one thing however, the bell system is really simple (much simpler than a spaceship, aeroplane or a drone) and there are actually six "known points" in each stroke and (in theory**) any of these can be used to provide a fix as to the angle at which the bell is really at.  When the bell moves from rotational acceleration to deceleration at the hand- or back- halves of the stroke the bell should be with its open end facing directly towards the ground. The other four fix points are with the open end of the bell exactly parallel with the ground which is where the bell's acceleration or deceleration is greatest. This knowledge vastly eased my experimentation because I could tell the difference between a good system (i.e. giving what should be the accurate data I wanted) and a bad system just by looking at the data.
 
- - ** theory is different to practice - the information about the simple motion of the bell is really useful approximation but the weight of the rope, frictional effects and the clapper affecting the moment of inertia of the bell also have an effect.
+ - ** theory is different to practice - the information about the simple motion of the bell is really useful approximation but the weight of the rope, frictional effects and the clapper and rope affecting the moment of inertia of the bell also have an effect.
 
 Much work has been done by many people cleverer than me to combine accelerometer and gyro signals in such a way that orientation information (i.e. which way the device is pointing) can be created using the strengths of each of the sensor types whilst avoiding their weaknesses.  Most of these use Kalman filters.  There is lots of code and are lots of online explanations of the Kalman filter but it is quite a complicated thing.  The best explanation I found was [here](https://home.wlu.edu/~levys/kalman_tutorial/).
 
@@ -57,7 +57,7 @@ So I started working on the second version. Based on my experience about the bar
 
 An advantage of the smaller size was that I could design it to be magnetically mounted.  This makes fixing the Bell-Boy to a bell really easy.  It just clips on and off.  A disadvantage was that the Bell-Boy PCB needed to use surface mount components (including one that is impossible to solder by hand).  I had to build a hot plate for soldering (see PCB assembly page for more details)!
 
-I designed the second version to fit into a commonly available Pi0 case but, alas, there was not enough room to both use the version of the Pi0 with the pre-installed header with a LiPo battery of a reasonable size.  A low profile pin header will need to be installed on a version of the Pi0 without a pre-installed header.
+I designed the second version to fit into a commonly available Pi0 case but, alas, there was not enough room to both use the standard version of the Pi0 with the pre-installed header with a LiPo battery of a reasonable size.
 
 Here is a plot from the second version of the device running the updated software.  It is much smoother (although because it was recorded on a much lighter bell than the plot above, you will see that it is much "wavier".  [Explanation to be inserted] 
 
@@ -88,7 +88,7 @@ D=3 is a faked handstroke chime, the value is the time in seconds since the last
 D=4 is a faked backstroke chime, the value is the time in seconds since the last chime.
 D=7 is a direction change for the bell, the value is the current method length (in 0.008ms multiples).
 D=8 reports when the bell has hit bottom dead centre, the value is the difference between the expected angle at BDC and the actual angle.
-D=9 is used in the first few lines of any file to give some basic details of the systems settings when the file was recorded, the comments explain what is what.
+The first few lines of any file to give some basic details of the systems settings when the file was recorded, the comments explain what is what.
 
 I internally measure angle by having zero degrees as the bell at balance at handstroke and 360 degrees as the bell at balance at backstroke. Thus the entire range of the bell is about -10 to +370 degrees.
 
@@ -112,14 +112,14 @@ After some more investigation, I found a method of calibrating IMUs that was qui
 
 I thought that the result of the two calibration elements to be really good - drift in any axis at rest is less than 0.3 degrees per hour and accuracy during motion looks to be within 1 degree of truth (this is at the worse case when the bell is rotating at around 450 degrees per second).   
 
-The final main improvement between the first and second versions of the software is that Savitzky-Golay filters are used for smoothing.
+The final main improvement between the first and second versions of the software is that Savitzky-Golay filters are used for smoothing.  These are great as they do not distort the phase of the signal as much as simpler methods and you can do things like differentiation at the same time as smoothing.  Indeed, the core bell acceleration is calculated by applying a second order, first derivative Savitzky-Golay filter to the gyro (angular rate) measurements.  The main disadvantage of using these filters in a real-time environment is that to calculate a value at time "T", you need to have source data between "T+x" and "T-x", where x is half the filter length (rounded down) - so for a filter of length 51, "x" would be 25.  This required samples from the IMU to be buffered before calculations are carried out on them and results in a delay of roughly one tenth of a second between a measurement being taken and it being sent to the user's browser.
 
 ### Chime detection
 The increased resolution and better smoothing has enabled me to implement a chime detection algorithm.  Whilst anyone who looked at an acceleration plot like the one pictured above can easily see when the bell's acceleration jumps due to a strike, getting a machine to do the same thing accurately and reliably needed some experimentation.  
 
 Without any analysis, I reasoned that some bells may be "bumpier" during normal running than others (eg those on plain bearings rather than roller bearings) so a simple amplitude detection method probably would not work.  The method I chose was to measure the baseline rate of change of acceleration (I don't know the official name for this, it is the derivative of acceleration, let's call it "jolt" for the sake of convenience) when the bell is between chimes (around the 100 to 260 degree mark) and reports a strike when the instantaneous jolt is more than 1.7x the baseline jolt.
 
-The resulting algorithm seems to be perfectly reliable.  Have a look at the dingdong() function in the grabber.c file (although there is additional code in there which does things like fake strikes that are not detected and also puts manual strikes in for usage with tied clappers).  Although I an not absolutely sure that a strike is reported by this system exactly when it is perceived by the ear, because the main thing we are concerned about is the timing between strikes, that timing should nonetheless be accurate(ish).  I estimate that the system will accurately report the timing between strikes within 10ms of what it actually is.
+The resulting algorithm seems to be perfectly reliable.  Have a look at the dingdong() function in the grabber.c file (although there is additional code in there which does things like fake strikes that are not detected and also puts manual strikes in for usage with tied clappers).  Although I an not absolutely sure that a strike is reported by this system exactly when it is perceived by the ear, because the main thing we are concerned about is the timing between strikes, that timing should nonetheless be accurate(ish).  I estimate that the system will report the timing between strikes within 10ms of what it actually is.
 
 Note one thing, the system takes a little while to settle down when first detecting chimes.  The first two blows might be slightly off.
 
