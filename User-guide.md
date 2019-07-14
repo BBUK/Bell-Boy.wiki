@@ -52,9 +52,9 @@ Notes:
 To get a help page containing the same information as on this page, just click the help icon.  To exit the page click the "door out" icon.
 
 ## A calibration session
-The Bell-Boy will need to be calibrated each time it is attached to a bell or fully powered off.  The calibration process is simply allowing the bell to rest in the down position for about 20 seconds and then raising the bell pretty much normally.  
+The Bell-Boy will need to be calibrated each time it is attached to a bell or fully powered off.  The calibration process is simply allowing the bell to rest in the down position for about 30 seconds, raising and setting the bell and then ring a few strokes.  
 
-Once your browser has connected to the Bell-Boy device, look at the messages at the bottom of the screen.  It will ask you to keep the bell down and at rest.  This is the first stage of calibration - the bell should be stable (not rocking and please don't touch the ropes).  When that message changes prompts you to raise the bell, that's exactly what you should do!  You might not see it if you are raising the bell but once the bell is high enough, the message will change to indicate that it is now taking calibration readings and will ask you to continue to raise the bell and set it normally.  About 20 seconds after the bell is set, the calibration messages should disappear and the Bell-Boy is ready to use.
+Once your browser has connected to the Bell-Boy device, look at the messages at the bottom of the screen.  It will ask you to keep the bell down and at rest.  This is the first stage of calibration - the bell should be stable (not rocking and please don't touch the ropes).  When that message changes prompts you to raise the bell, that's exactly what you should do.  You might not see it if you are raising the bell but once the bell is high enough, the message will change to indicate that you should continue to raise the bell and set it normally.  About 20 seconds after the bell is set, the device will then ask you to make a few strokes (5 or 6 will do).  You should do so until the messages at the bottom of the screen clear (it will count down the number of strokes remaining) set the bell and the Bell-Boy is ready to use.
 
 The calibration values will be retained for all future ringing sessions until the device is fully powered off.
 
