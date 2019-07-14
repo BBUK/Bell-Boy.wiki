@@ -40,11 +40,11 @@ There is a fair amount of metal to heat up when soldering the pins (especially i
 
 Note that the header is 2x16 but that the Raspberry Pi fits 2x20 header.  I needed the extra space to fit a push button.  The eight unused spots are on the side of the Raspberry Pi furthest away from the SD card.
 
-There is an alternative to soldering your own header on which I used for a some of my prototypes (it is much faster but trickier).  It involved purchasing the Pi0 with the header and cutting the header down to fit the PCB with a rotary cutting tool (such as a Dremel).  If you take this route you will need a 6mm LED spacer and four 6mm PCB spacers and four M2x12mm pan head screws (you may also need a washer as these screws are a little too long).  You need to cut the pins down so that the header on the Bell-Boy PCB sits flush with the plastic part of the header on the Pi0.  Cut the 8 pins furthest from the SD card (two rows of four pins) on the Pi0 header flush with the plastic.  You must also ensure that the LiPo battery you choose is no more than 8mm in height.    
+There is an alternative to soldering your own header on which I used for some of my prototypes (it is much faster but trickier).  It involved purchasing the type of Pi0 with the header pre-installed and cutting the header down to fit the PCB with a rotary cutting tool (such as a Dremel).  If you take this route you will need a 6mm LED spacer and four 6mm PCB spacers and four M2x12mm pan head screws (you may also need a washer as these screws are a little too long).  You need to cut the pins down so that the header on the Bell-Boy PCB sits flush with the plastic part of the header on the Pi0.  Cut the 8 pins furthest from the SD card (two rows of four pins) on the Pi0 header flush with the plastic.  You must also ensure that the LiPo battery you choose is no more than 8mm in height.    
 
 ### Solder the remaining components
 
-The LED should be placed on the non-component side of the Bell-Boy PCB - the longest lead of the LED should go into the square hole.  Before soldering, use a 7mm LED spacer to ensure that the LED is the correct height above the board.  After soldering ensure that the soldered legs of the LED do not touch the micro USB port. 
+The LED should be placed on the non-component side of the Bell-Boy PCB - the longest lead of the LED should go into the square hole.  Before soldering, use a 7mm LED spacer to ensure that the LED is the correct height above the board.  After soldering ensure that the soldered legs of the LED do not touch the micro USB port on the Pi. 
 
 The push button switch should be mounted on the non-component side of the Bell-Boy PCB.  It only goes one way.
 
