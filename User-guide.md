@@ -113,7 +113,7 @@ Note that in order to present the most useful information there is an interactio
 
 Because ringers are used to feeling the handstroke check and handstroke pull as all part of the same thing (it is just a pull on the rope managing the rise of the bell and its subsequent falling), these are next to each other on the display. The possibly confusing bit is that when, say, stroke two of a session is being displayed (number "2" in the middle), the handstroke check on the leftmost side of the screen is the end of stroke 1 (remember the stroke starts at the start of handstroke pull).  Looked at another way the four main sections of the screen will show the handstroke check part of stroke 1 and the handstroke pull, backstroke check and backstroke pull sections of stroke 2.
 
-The stroke timings on the stave section, are shown with respect to the immediately preceding pull.  So the bar for, say, the handstroke part of stroke 30 shows the pull strength for the preceding pull at handstroke and the timings for the chime following that pull.
+The stroke timings on the stave section, are shown with respect to the immediately preceding pull.  So the bar for, say, the handstroke part of stroke 30 shows the pull strength for the preceding pull at handstroke and the timings for the strike following that pull.
 
 ## Comparing strokes
 The most important part of the Bell-Boy's software is the ability to compare sessions.  This works by overlaying the readings from one session onto another.  The overlaid session appears in yellow on the top part of the display and on the stave part as a narrower bar outlined in yellow.
@@ -176,9 +176,9 @@ The auto button is only an estimate and will not always get things perfectly cor
 
 If you are using the Bell-Boy to train a single ringer ringing alone, I find it best to set the number of bells at 6, the CPM to 31 and the open handstroke factor to 0.0.  You may prefer other settings and you can always adjust them after recording a session if you like.
 
-#### Chime simulation
+#### Strike simulation
 
-The Bell-Boy needs the vibration of a strike in order to signal that a strike has happened.  I am aware that some people might like to try the Bell-Boy with tied clappers.  If you want to do this, you can set the Bell-Boy to simulate chimes by setting a time (in milliseconds) after bottom dead centre to simulate a chime.  Where to set this is up to you (as it varies from bell to bell but 300ms is a common value - you can also use the time reported by the diagnostics display below.
+The Bell-Boy needs the vibration of a strike in order to signal that a strike has happened.  I am aware that some people might like to try the Bell-Boy with tied clappers.  If you want to do this, you can set the Bell-Boy to simulate strikes by setting a time (in milliseconds) after bottom dead centre to simulate a strike.  Where to set this is up to you (as it varies from bell to bell but 300ms is a common value - you can also use the time reported by the diagnostics display below.
 
 One thing I have not tried is to see if the Bell-Boy still works with muffled (or half-muffled) clappers.
 
@@ -199,7 +199,7 @@ The gravity adjustment number is what the Bell-Boy thinks the effect of gravity 
 
 The implied timings shows what would be applied by the "Auto" button if automatically calculating the peal time and open handstroke factor.
 
-The average strike angles row shows where the bell is when a strike was recorded.  They are normally around 60 degrees (backstroke chime) and 300 degrees (handstroke chime) but this varied by bell weight (and other things) if the two numbers don't add up to 360 then there might be some odd-struckness.  In a similar vein, the average strike times from BDC shows the time (in ms) from bottom dead centre when a strike is recorded.
+The average strike angles row shows where the bell is when a strike was recorded.  They are normally around 60 degrees (backstroke strike) and 300 degrees (handstroke strike) but this varied by bell weight (and other things) if the two numbers don't add up to 360 then there might be some odd-struckness.  In a similar vein, the average strike times from BDC shows the time (in ms) from bottom dead centre when a strike is recorded.
   
 ![Diagnostics](https://github.com/BBUK/Bell-Boy/blob/master/images/Diagnostics.png)  
 
