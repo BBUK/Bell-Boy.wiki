@@ -82,10 +82,8 @@ The data that is pulled from the device is either live data (data as the bell is
 
 A= angle, R=angular rate and C=angular acceleration (all in degrees and seconds). The D and V figures are data and values for interesting parts of the swing, so:
 
-D=1 is a detected or manual handstroke chime, the value is the time in seconds since the last chime.<BR>
-D=2 is a detected or manual backstroke chime, the value is the time in seconds since the last chime.<BR>
-D=3 is a faked handstroke chime, the value is the time in seconds since the last chime.<BR>
-D=4 is a faked backstroke chime, the value is the time in seconds since the last chime.<BR>
+D=1 is a detected or manual handstroke strike, the value is the time in seconds since the last (backstroke) strike.<BR>
+D=2 is a detected or manual backstroke strike, the value is the time in seconds since the last (handstroke) strike.<BR>
 D=7 is a direction change for the bell, the value is the current method length (in 0.008ms multiples).<BR>
 D=8 reports when the bell has hit bottom dead centre, the value is the difference between the expected angle at BDC and the actual angle.<BR>
 The first few lines of any file to give some basic details of the systems settings when the file was recorded, the comments explain what is what.
@@ -114,14 +112,14 @@ I thought that the result of the two calibration elements to be really good - dr
 
 The final main improvement between the first and second versions of the software is that Savitzky-Golay filters are used for smoothing.  These are great as they do not distort the phase of the signal as much as simpler methods and you can do things like differentiation at the same time as smoothing.  Indeed, the core bell acceleration is calculated by applying a second order, first derivative Savitzky-Golay filter to the gyro (angular rate) measurements.  The main disadvantage of using these filters in a real-time environment is that to calculate a value at time "T", you need to have source data between "T+x" and "T-x", where x is half the filter length (rounded down) - so for a filter of length 51, "x" would be 25.  This required samples from the IMU to be buffered before calculations are carried out on them and results in a delay of roughly one tenth of a second between a measurement being taken and it being sent to the user's browser.
 
-### Chime detection
-The increased resolution and better smoothing has enabled me to implement a chime detection algorithm.  Whilst anyone who looked at an acceleration plot like the one pictured above can easily see when the bell's acceleration jumps due to a strike, getting a machine to do the same thing accurately and reliably needed some experimentation.  
+### Strike detection
+The increased resolution and better smoothing has enabled me to implement a strike detection algorithm.  Whilst anyone who looked at an acceleration plot like the one pictured above can easily see when the bell's acceleration jumps due to a strike, getting a machine to do the same thing accurately and reliably needed some experimentation.  
 
-Without any analysis, I reasoned that some bells may be "bumpier" during normal running than others (eg those on plain bearings rather than roller bearings) so a simple amplitude detection method probably would not work.  The method I chose was to measure the baseline rate of change of acceleration (I don't know the official name for this, it is the derivative of acceleration, let's call it "jolt" for the sake of convenience) when the bell is between chimes (around the 100 to 260 degree mark) and reports a strike when the instantaneous jolt is more than 1.7x the baseline jolt.
+Without any analysis, I reasoned that some bells may be "bumpier" during normal running than others (eg those on plain bearings rather than roller bearings) so a simple amplitude detection method probably would not work.  The method I chose was to measure the baseline rate of change of acceleration (I don't know the official name for this, it is the derivative of acceleration, let's call it "jolt" for the sake of convenience) when the bell is between strikes (around the 100 to 260 degree mark) and reports a strike when the instantaneous jolt is more than 1.5x the baseline jolt.
 
 The resulting algorithm seems to be perfectly reliable.  Have a look at the dingdong() function in the grabber.c file (although there is additional code in there which does things like fake strikes that are not detected and also puts manual strikes in for usage with tied clappers).  Although I am not absolutely sure that a strike is reported by this system exactly when it is perceived by the ear, because the main thing we are concerned about is the timing between strikes, that timing should nonetheless be accurate(ish).  I estimate that the system will report the timing between strikes within 10ms of what it actually is.
 
-Note one thing, the system takes a little while to settle down when first detecting chimes.  The first two blows might be slightly off.
+Note one thing, the system takes a little while to settle down when first detecting strikes.  The first four blows might be slightly off.
 
 ### Power
 The Pi had to be battery powered and the user needed to have a way of switching the device on and off.  Even though power-off SD card corruption seems to be much rarer now than with the first Pi and kernel, I still don't like just removing power from the Pi and would rather have a controlled shutdown followed by a power-off.
