@@ -97,6 +97,6 @@ Calibrating IMUs is a bit more difficult than it sounds as normally you have to 
 
 Note that when connected to the Pi: (a) be careful that the last 4 pins on each row of the Pi's header do not short against the switch on the Bell-Boy PCB; and (b) the Bell-Boy LED will probably keep doing a slow green flash (this is OK, just ignore it). 
 
-To make the calibration process a bit less boring, I made this up which is an Arduino (not visible) with a battery pack and a pan/tilt servo combo.  It automatically moves the Pi (with the Bell-Boy PCB attached) into different positions.
+To make the calibration process a bit eaiser, I made this up which is a battery powered Pi3A mounted on a camera tripod.
  
 ![Calibration](https://github.com/BBUK/Bell-Boy/blob/master/images/CalibrationDevice.png)
