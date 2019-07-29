@@ -62,7 +62,7 @@ What you are looking at is an unregulated hot plate available from Aliexpress fo
 
 Everyone has their own preferred process for surface mount soldering.  Don't let me dissuade you from yours but I have a particular two stage soldering process that I find works reliably with this PCB.  I use the stencil to spread solder paste onto the PCB in the usual way.  I then place all components other than the ATmega, the ICM20689 and the 2x16 header onto the board.  Remember that the through-hole LED and switch (on the other side of the board) are placed later (in separate process to the one described on this page). I then put the result onto the hot plate and take it through the standard JEDEC soldering cycle.
 
-After the cycle is complete, I inspect the board for any problems.  Some components may not have soldered properly or were improperly positioned (the smaller SOT-23-5 or -3 devices perhaps), these can be fixed in the next stage but to make it easier squirt a bit of quality flux over any relevant component's pads.
+After the cycle is complete, I inspect the board for any problems.  Some components may not have soldered properly or were improperly positioned (the smaller SOT-23-5 or -3 devices perhaps), these can be fixed in the next stage but to make it easier, squirt a bit of quality flux over any relevant component's pads.
 
 There may also be solder shorts on the pads for the ATmega or for the ICM20689.  These shorts should be fixed now with a hand-held soldering iron.  Remember that if you are using a lead-free process you will need to be lead-free throughout (and vice versa).  I have a hand soldering iron that is always just used for lead-free assemblies.  When fixing the shorts, you must be careful not to take the solder from the pads, just correct the short, there *must* be enough solder to actually solder the component.  Take your time here, it is the most fiddly part of the task.
 
@@ -72,9 +72,9 @@ You can then place the ATmega and the ICM20689.  There is a little circle on the
 
 Place the 2x16 header now.
 
-Put the PCB on the hot plate and take it through its cycle.  When the solder first melts, that is the time to correct any misplaced components from the first stage solder.  Once the board has reached full temperature, give the ICM20689 a tap, this will help make the joints underneath the IC.  Don't hit the thing hard so that it moves away from its pads just about the tiniest little rap on the top of the chip you can manage with your tweezers.  The IC may move slightly but should come back into position (because of the surface tension of the molten solder).
+Put the PCB on the hot plate and take it through its cycle.  When the solder first melts, that is the time to correct any misplaced components from the first stage solder.  Once the board has reached full temperature, move the ICM20689 into position (it may have slid around a bit) and once it is, give it a tap.  This will help make the joints underneath the IC.  Don't hit the thing hard so that it moves away from its pads just about the tiniest little rap on the top of the chip you can manage with your tweezers.  The IC may move slightly but should come back into position (because of the surface tension of the molten solder).
 
-Once the cycle is complete. Inspect the board.  The ICM20689 should be centred on its pads.  Next just gently run a fine-tipped hot soldering iron on each of the four edges of the ICM20689.  The idea is to just reflow the solder (whilst there is still flux around) to ensure that the IC is soldered correctly.  Just a second of heat per side should be enough and you should feel the iron bump a little on the pads.
+Once the cycle is complete and the board has cooled. Inspect the board.  The ICM20689 should be centred on its pads.  Next just gently run a fine-tipped hot soldering iron on each of the four edges of the ICM20689.  The idea is to just reflow the solder (whilst there is still flux around) to ensure that the IC is soldered correctly.  Just a second of heat per side should be enough and you should feel the iron bump a little on the pads.
 
 Clean off the flux residues and do a final inspection. 
 
@@ -83,7 +83,7 @@ The hard bit is over.  You now need to program the Arduino bootloader onto the A
 
 ![Bootloading](https://github.com/BBUK/Bell-Boy/blob/master/images/Bootloading.png)
 
-Once the bootloader is programmed, the sketch that controls the power to the Pi needs to be installed.  This installation uses a standard FTDI header.  The device to be programmed is the "ATmega328 on a breadboard (8 MHz internal clock)" The sketch is in the arduino/bellboy folder.  Here is a photo showing the sketch being uploaded.
+Once the bootloader is programmed, the Bell-Boy sketch needs to be installed.  This installation uses a standard FTDI header.  The device to be programmed is the "ATmega328 on a breadboard (8 MHz internal clock)" The sketch is in the arduino/bellboy folder.  Here is a photo showing the sketch being uploaded.
 
 ![Programming](https://github.com/BBUK/Bell-Boy/blob/master/images/Programming.png)
 
@@ -93,10 +93,10 @@ Don't try to program the ATmega with a battery installed or with the PCB mounted
 
 The sensors on the IMU boards need to have corrections for both offset and gain.  These corrections differ from device to device.  Because we are looking to get really good accuracy from the Bell-Boy, we need to calibrate the Bell-Boy after assembling the PCB.
 
-Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs by placing them series of different positions.  The code to do the calibration is available [here](https://github.com/BBUK/Bell-Boy/blob/master/utility/NotesOnInstallingimu_tk.txt) (along with build instructions both for imu_tk and ceres-solver on which it depends).  Ceres-solver only *just* compiles on the Raspberry Pi zero.  You can compile more easily on a faster Raspberry Pi but if you want to do the actual calibration itself on one of these Pis, you *MUST* not try to power these Pis with the Bell-Boy PCB - it has not been designed for this - you should use an external power supply (i.e. powering the Pi in the normal way).  You can still place the Bell-Boy PCB on the Pi's header but remove the battery first (there is no need to push the power button on the Bell-Boy PCB when powering the PI externally).  
+Calibrating IMUs is a bit more difficult than it sounds as normally you have to put the device into different positions (very accurately).  Professionals use mechanical equipment to do this positioning but I don't have any. [This](https://bitbucket.org/alberto_pretto/imu_tk) method, however, uses some really clever mathematics that I don't remotely understand to calibrate IMUs by placing them series of different positions.  The code to do the calibration is available [here](https://github.com/BBUK/Bell-Boy/blob/master/utility/NotesOnInstallingimu_tk.txt) (along with build instructions both for imu_tk and ceres-solver on which it depends).  Ceres-solver only *just* compiles on the Raspberry Pi zero.  You can compile more easily on a faster Raspberry Pi but if you want to do the actual calibration itself on one of these Pis, you *MUST* not try to power these larger Pis with the Bell-Boy PCB - it has not been designed for this - you should use an external power supply (i.e. powering the Pi in the normal way).  You can still place the Bell-Boy PCB on the Pi's header but remove the battery first (there is no need to push the power button on the Bell-Boy PCB when powering the Pi externally).  
 
 Note that when connected to the Pi: (a) be careful that the last 4 pins on each row of the Pi's header do not short against the switch on the Bell-Boy PCB; and (b) the Bell-Boy LED will probably keep doing a slow green flash (this is OK, just ignore it). 
 
-To make the calibration process a bit eaiser, I made this up which is a battery powered Pi3A mounted on a camera tripod.
+To make the calibration process a bit easier, I made this up which is a battery powered Pi3A mounted on an adjustable tripod.
  
 ![Calibration](https://github.com/BBUK/Bell-Boy/blob/master/images/CalibrationDevice.png)
