@@ -99,7 +99,7 @@ The code also take commands from the browser JavaScript so that it knows when to
 
 The Bell-Boy takes and processes samples at a rate of 500 per second.  Nowhere near this level is needed for the user (about 20 samples per second would be enough) BUT such a rate makes it easier to apply corrections to the reported angles of the bell and allows for a fair amount of smoothing to be applied without unduly affecting the responsiveness of the system.  I have settled on a core rate for display purposes of 125Hz.
 
-### Data from the IMUs
+### Data from the IMU
 I originally used Python for the code to pull data from the IMU.  This worked well but I could not really get above about 50 samples per second.  I wanted to introduce some smoothing to the data without introducing too much delay so that required a higher sample rate.  This resulted in a bit of C code in [grabber.c](https://github.com/BBUK/Bell-Boy/blob/master/grabber/grabber.c).  This pulls data from the IMU, puts it into a Mahony filter to produce a quaternion representing orientation. 
 
 The first version of the Bell-Boy software used a rather clever extended Kalman filter [dcm_imu](https://github.com/hhyyti/dcm-imu) rather than the simpler Mahony filter.   Although dcm_imu was really excellent, I found it difficult to counter a slight drift in the angle measurements.  The bell at times is moving really fast (450 degrees per second) and undergoes two direction reversals and two really big bangs every few seconds so some level of drift is understandable.  The drift was as much as 1 degree a minute whilst the bell was moving - which was simply too much. 
