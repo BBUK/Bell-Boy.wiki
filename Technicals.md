@@ -57,7 +57,7 @@ So I started working on the second version. Based on my experience about the bar
 
 An advantage of the smaller size was that I could design it to be magnetically mounted.  This makes fixing the Bell-Boy to a bell really easy.  It just clips on and off.  A disadvantage was that the Bell-Boy PCB needed to use surface mount components (including one that is impossible to solder by hand).  I had to build a hot plate for soldering (see PCB assembly page for more details)!
 
-I designed the second version to fit into a commonly available Pi0 case but, alas, there was not enough room to both use the standard version of the Pi0 with the pre-installed header with a LiPo battery of a reasonable size.
+I designed the second version to fit into a commonly available Pi0 case but, alas, there was not enough room to both use the standard version of the Pi0 with the pre-installed header with a LiPo battery of a reasonable size.  This means that a low profile header is needed on the Pi.
 
 Here is a plot from the second version of the device running the updated software.  It is much smoother (although because it was recorded on a much lighter bell than the plot above, you will see that it is much "wavier".  [Explanation to be inserted] 
 
